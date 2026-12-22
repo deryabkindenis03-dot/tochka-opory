@@ -7,21 +7,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Точка опоры" />
-  <title>Точка опоры — Денис Дерябкин</title>
+  <title>Точка опоры - Денис Дерябкин</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Yandex.Metrika counter (Вебвизор отключён для приватности) -->
+  <!-- Yandex.Metrika counter (отложенная загрузка для быстрого старта, Вебвизор отключён) -->
   <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115109930','ym');
-    try {
-      ym(115109930,'init',{ssr:true,clickmap:true,webvisor:false,accurateTrackBounce:true,trackLinks:true});
-    } catch(e) {}
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+        })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115109930','ym');
+        try {
+          ym(115109930,'init',{ssr:true,clickmap:true,webvisor:false,accurateTrackBounce:true,trackLinks:true});
+        } catch(e) {}
+      }, 900);
+    });
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115109930" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <style>
@@ -36,10 +40,10 @@
       --muted: #5d6f68;
       --primary: #275347;
       --primary-light: #e3eee9;
-      --gold: #c28e2c;
+      --gold: #b8821f;
       --gold-bg: #fdf5e4;
+      --gold-border: rgba(184, 130, 31, 0.34);
 
-      /* State accents */
       --panic: #1f6f78;
       --panic-bg: #e7f4f5;
       --panic-border: rgba(31, 111, 120, 0.28);
@@ -76,6 +80,7 @@
       --primary-light: rgba(108, 184, 159, 0.14);
       --gold: #e4ba67;
       --gold-bg: rgba(228, 186, 103, 0.14);
+      --gold-border: rgba(228, 186, 103, 0.34);
 
       --panic: #5ec2cc;
       --panic-bg: rgba(94, 194, 204, 0.13);
@@ -118,22 +123,21 @@
       min-height: 100vh;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
-      padding: 11px 14px;
+      padding: 10px 12px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
-    .brand-left { display: flex; flex-direction: column; gap: 2px; }
+    .brand-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .brand-title { font-size: 16.5px; font-weight: 800; color: var(--primary); letter-spacing: 0.1px; }
-    .brand-sub { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+    .brand-sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
     .offline-pill {
       font-size: 10.5px;
       padding: 1px 7px;
@@ -144,22 +148,24 @@
       display: none;
     }
     .offline-pill.show { display: inline-block; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
       background: var(--bg-soft);
       border: 1px solid var(--border-soft);
       color: var(--text);
       border-radius: 11px;
-      padding: 7px 10px;
-      font-size: 13px;
+      padding: 7px 9px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
+    .icon-btn.muted-btn { opacity: 0.65; }
 
-    /* Panels */
     .tab-panel { display: none; animation: fadeIn 0.18s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -171,6 +177,7 @@
       padding: 14px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
+      transition: box-shadow 0.3s, border-color 0.3s;
     }
     .card.accent-border { border-color: var(--border); }
     .card.panic-card { border-left: 4px solid var(--panic); }
@@ -179,6 +186,13 @@
     .card.crisis-card {
       background: var(--danger-bg);
       border: 1px solid rgba(192, 57, 43, 0.28);
+    }
+    .card.care-card {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+    }
+    .card.highlight-pulse {
+      box-shadow: 0 0 0 3px var(--gold-border), var(--shadow);
     }
 
     .card-title {
@@ -190,11 +204,52 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .card-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+    }
+    .help-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .help-btn.saved {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
     .muted { color: var(--muted); font-size: 13.5px; }
     .small { font-size: 12.5px; }
 
-    /* Intensity slider */
-    .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .fav-card {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .fav-label { font-size: 11.5px; color: var(--gold); font-weight: 700; }
+    .fav-name { font-size: 14.5px; font-weight: 800; color: var(--text); }
+
+    .slider-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .intensity-badge {
       padding: 3px 10px;
       border-radius: 999px;
@@ -202,6 +257,7 @@
       font-size: 13px;
       background: var(--primary-light);
       color: var(--primary);
+      white-space: nowrap;
     }
     input[type="range"] {
       width: 100%;
@@ -209,7 +265,20 @@
       cursor: pointer;
     }
 
-    /* 3 Big Zero-Friction State Buttons */
+    .delta-box {
+      background: var(--success-bg);
+      border: 1px solid rgba(42, 127, 91, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+    }
+    .delta-score {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
     .state-grid { display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; }
     .state-btn {
       width: 100%;
@@ -251,7 +320,6 @@
     .state-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .state-arrow { font-size: 18px; color: var(--muted); font-weight: 700; }
 
-    /* Branch top bar */
     .branch-head {
       display: flex;
       align-items: center;
@@ -279,7 +347,6 @@
     .branch-pill.anger { background: var(--anger-bg); color: var(--anger); }
     .branch-pill.freeze { background: var(--freeze-bg); color: var(--freeze); }
 
-    /* Audio guide player */
     .guide-box {
       display: flex;
       flex-direction: column;
@@ -320,7 +387,6 @@
       display: none;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -343,12 +409,13 @@
     .btn-anger { background: var(--anger); color: #fff; }
     .btn-freeze { background: var(--freeze); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    body.dark-theme .btn-gold { color: #121a18; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(192, 57, 43, 0.3); }
     .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-row > .btn { flex: 1; min-width: 115px; }
 
-    /* Inputs & Chips */
     textarea, input[type="text"], input[type="password"] {
       width: 100%;
       background: var(--bg-input);
@@ -381,7 +448,6 @@
     }
     body.dark-theme .chip.active { color: #0f1b18; }
 
-    /* Interactive Breathing Circle */
     .breath-stage {
       display: flex;
       flex-direction: column;
@@ -406,7 +472,6 @@
     .breath-circle.topup { transform: scale(1.27); box-shadow: 0 0 22px rgba(31, 111, 120, 0.3); }
     .breath-circle.exhale { transform: scale(0.86); }
 
-    /* Checklist */
     .check-step {
       display: flex;
       align-items: center;
@@ -439,7 +504,6 @@
       flex-shrink: 0;
     }
 
-    /* Timers display */
     .timer-display {
       font-size: 32px;
       font-weight: 800;
@@ -448,22 +512,21 @@
       letter-spacing: 1px;
       margin: 6px 0 8px;
     }
-    .stop-steps {
+    .pause-steps {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 7px;
       margin: 10px 0;
     }
-    .stop-box {
+    .pause-box {
       background: var(--bg-soft);
       border-radius: 10px;
       padding: 8px 9px;
       font-size: 12px;
     }
-    .stop-box b { color: var(--anger); display: block; font-size: 12.5px; }
+    .pause-box b { color: var(--anger); display: block; font-size: 12.5px; }
 
-    /* PMR indicator */
-    .pmr-stage {
+    .muscle-stage {
       text-align: center;
       padding: 12px;
       border-radius: 12px;
@@ -471,10 +534,9 @@
       margin-bottom: 10px;
       transition: background 0.3s;
     }
-    .pmr-stage.tense { background: var(--anger-bg); border: 1px solid var(--anger-border); }
-    .pmr-stage.relax { background: var(--success-bg); border: 1px solid rgba(42, 127, 91, 0.35); }
+    .muscle-stage.tense { background: var(--anger-bg); border: 1px solid var(--anger-border); }
+    .muscle-stage.relax { background: var(--success-bg); border: 1px solid rgba(42, 127, 91, 0.35); }
 
-    /* Burn textarea effect */
     .burn-flash { animation: burnOut 0.45s ease; }
     @keyframes burnOut {
       0% { background: #ffd8b5; transform: scale(1); }
@@ -482,7 +544,6 @@
       100% { background: var(--bg-input); transform: scale(1); }
     }
 
-    /* Anchor quote */
     .anchor-box {
       display: flex;
       align-items: center;
@@ -496,7 +557,6 @@
     }
     .anchor-text { font-size: 13.5px; font-style: italic; flex: 1; }
 
-    /* Crisis lines */
     .crisis-item {
       display: flex;
       align-items: center;
@@ -513,7 +573,6 @@
     }
     .crisis-num { font-weight: 800; color: var(--danger); white-space: nowrap; }
 
-    /* Subtabs & Bag items */
     .subtabs {
       display: flex;
       gap: 6px;
@@ -558,6 +617,7 @@
       font-weight: 700;
       background: var(--primary-light);
       color: var(--primary);
+      white-space: nowrap;
     }
     .tag-pill.gold { background: var(--gold-bg); color: var(--gold); }
     .tag-pill.green { background: var(--success-bg); color: var(--success); }
@@ -576,8 +636,17 @@
     }
     .stat-val { font-size: 21px; font-weight: 800; color: var(--primary); }
     .stat-lbl { font-size: 11.5px; color: var(--muted); }
+    .stat-delta-banner {
+      background: var(--success-bg);
+      color: var(--success);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: none;
+    }
 
-    /* Bottom nav (3 clean tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -626,7 +695,6 @@
     }
     .nav-badge.show { display: inline-block; }
 
-    /* Modal & Toast */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -676,11 +744,14 @@
       <div class="brand-left">
         <div class="brand-title">🌿 Точка опоры</div>
         <div class="brand-sub">
-          <span>Дневная DBT-выручалка</span>
+          <span>Карманная помощь днём</span>
           <span class="offline-pill" id="offlinePill">Офлайн готов</span>
         </div>
       </div>
-      <button type="button" class="icon-btn" id="themeToggleBtn" title="Переключить светлую или тёмную тему">🌙 Тема</button>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="soundToggleBtn" title="Звуковые сигналы таймеров">🔔 Звук</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Переключить светлую или тёмную тему">🌙</button>
+      </div>
     </header>
 
     <!-- TAB 1: ОПОРА (Главная + Активная ветка) -->
@@ -695,14 +766,23 @@
           <input type="range" id="intensitySlider" min="1" max="10" value="5" />
         </div>
 
+        <!-- Быстрый запуск любимой техники (появляется после 1-й отметки) -->
+        <div class="fav-card" id="favoriteToolCard" style="display:none;">
+          <div style="min-width:0;">
+            <div class="fav-label">⭐ Обычно вас выручает</div>
+            <div class="fav-name" id="favoriteToolName">Спокойный двойной вдох</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-gold" id="openFavoriteToolBtn" style="white-space:nowrap;">Открыть →</button>
+        </div>
+
         <div class="small muted" style="font-weight:700;margin:0 0 8px 4px;">Выберите, что ближе к вашему состоянию прямо сейчас:</div>
 
         <div class="state-grid">
           <button type="button" class="state-btn panic" data-open-branch="panic">
             <div class="state-ico">🌊</div>
             <div class="state-info">
-              <div class="state-name">Паника / сильная тревога</div>
-              <div class="state-desc">Холод TIPP, двойной вдох, заземление «3-2-1» и голос психолога</div>
+              <div class="state-name">Паника или сильная тревога</div>
+              <div class="state-desc">Холодная вода, двойной вдох, заземление "3-2-1" и голос психолога</div>
             </div>
             <span class="state-arrow">→</span>
           </button>
@@ -710,8 +790,8 @@
           <button type="button" class="state-btn anger" data-open-branch="anger">
             <div class="state-ico">🔥</div>
             <div class="state-info">
-              <div class="state-name">Злость / импульс «наломать дров»</div>
-              <div class="state-desc">Таймер-пауза STOP, сброс через мышцы и выпуск пара без следа</div>
+              <div class="state-name">Злость и желание "наломать дров"</div>
+              <div class="state-desc">Пауза на минуту, сброс напряжения через мышцы и выпуск пара</div>
             </div>
             <span class="state-arrow">→</span>
           </button>
@@ -719,8 +799,8 @@
           <button type="button" class="state-btn freeze" data-open-branch="freeze">
             <div class="state-ico">🪨</div>
             <div class="state-info">
-              <div class="state-name">Ступор / пустота / оцепенение</div>
-              <div class="state-desc">Мягкий перезапуск тела и один крошечный шаг на 2 минуты</div>
+              <div class="state-name">Ступор, пустота и нет сил начать</div>
+              <div class="state-desc">Бережный перезапуск тела и один крошечный шаг на 2 минуты</div>
             </div>
             <span class="state-arrow">→</span>
           </button>
@@ -741,7 +821,7 @@
 
         <!-- ВЕТКА 1: ПАНИКА -->
         <div id="branch-panic" style="display:none;">
-          <div class="card panic-card">
+          <div class="card panic-card" id="card_panic_audio">
             <div class="card-title">
               <span>🎧 Голос психолога: Паника</span>
               <span class="tag-pill">~75 сек</span>
@@ -760,37 +840,46 @@
                 <span id="durAudio_panic">~01:15</span>
               </div>
               <div class="guide-status" id="statusAudio_panic"></div>
-              <audio id="elAudio_panic" preload="metadata" src="./panic_anchor.mp3"></audio>
+              <audio id="elAudio_panic" preload="none" src="./panic_anchor.mp3"></audio>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="panic_audio">☆ Мне это помогает</button>
             </div>
           </div>
 
-          <div class="card panic-card">
+          <div class="card panic-card" id="card_panic_cold">
             <div class="card-title">
-              <span>❄️ 1. Холод (TIPP — температура)</span>
+              <span>❄️ 1. Холодная вода - быстро снизить пульс</span>
               <span class="tag-pill" id="coldTimerLabel">00:30</span>
             </div>
             <div class="muted small" style="margin-bottom:10px;">Умойтесь холодной водой или приложите что-то прохладное к лицу, шее или запястьям на 30 секунд. Это включает природный рефлекс замедления пульса.</div>
             <button type="button" class="btn btn-panic btn-sm" id="coldTimerBtn" style="width:100%;">Запустить таймер 30 сек</button>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="panic_cold">☆ Мне это помогает</button>
+            </div>
           </div>
 
-          <div class="card panic-card">
+          <div class="card panic-card" id="card_panic_breath">
             <div class="card-title">
-              <span>🌬 2. Физиологический двойной вдох</span>
+              <span>🌬 2. Спокойный двойной вдох</span>
               <span class="small muted" id="breathCycleLabel">Цикл 0 / 5</span>
             </div>
             <div class="breath-stage">
               <div class="breath-circle" id="breathCircle">
                 <div id="breathPhase" style="font-weight:800;font-size:13.5px;">Готовы</div>
-                <div id="breathCount" style="font-size:21px;font-weight:800;color:var(--panic);">—</div>
+                <div id="breathCount" style="font-size:21px;font-weight:800;color:var(--panic);">-</div>
               </div>
-              <div class="muted small" style="text-align:center;margin-bottom:10px;">Вдох носом (3 сек) → короткий вдох сверху (1 сек) → длинный выдох ртом (6 сек).</div>
+              <div class="muted small" style="text-align:center;margin-bottom:10px;">Вдох носом (3 сек) - короткий вдох сверху (1 сек) - длинный выдох ртом (6 сек).</div>
               <button type="button" class="btn btn-panic btn-sm" id="toggleBreathBtn">Начать дыхание</button>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="panic_breath">☆ Мне это помогает</button>
             </div>
           </div>
 
-          <div class="card panic-card">
+          <div class="card panic-card" id="card_panic_ground">
             <div class="card-title">
-              <span>🌿 3. Быстрое заземление «3-2-1»</span>
+              <span>🌿 3. Быстрое заземление "3-2-1"</span>
               <button type="button" class="btn btn-sm btn-secondary" id="resetGround321Btn">Сброс</button>
             </div>
             <div id="ground321List">
@@ -798,21 +887,27 @@
               <div class="check-step"><span class="check-num">2</span><span>Почувствуйте <b>2 точки опоры</b> в теле (стопы на полу, спина)</span></div>
               <div class="check-step"><span class="check-num">1</span><span>Услышьте <b>1 любой звук</b> в комнате или за окном</span></div>
             </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="panic_ground">☆ Мне это помогает</button>
+            </div>
           </div>
 
-          <div class="card">
+          <div class="card" id="card_panic_wave">
             <div class="card-title">
-              <span>⏱ 90-секундная волна адреналина</span>
+              <span>⏱ 90 секунд - переждать волну</span>
               <span class="tag-pill" id="waveTimerLabel">01:30</span>
             </div>
-            <div class="muted small" style="margin-bottom:9px;">Пик химической реакции паники длится около полутора минут. Можно просто опереться стопами в пол и переждать волну.</div>
+            <div class="muted small" style="margin-bottom:9px;">Пик химической реакции тревоги длится около полутора минут. Можно просто опереться стопами в пол и спокойно переждать волну.</div>
             <button type="button" class="btn btn-secondary btn-sm" id="waveTimerBtn" style="width:100%;">Переждать 90 секунд</button>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="panic_wave">☆ Мне это помогает</button>
+            </div>
           </div>
         </div>
 
         <!-- ВЕТКА 2: ЗЛОСТЬ -->
         <div id="branch-anger" style="display:none;">
-          <div class="card anger-card">
+          <div class="card anger-card" id="card_anger_audio">
             <div class="card-title">
               <span>🎧 Голос психолога: Злость</span>
               <span class="tag-pill">~75 сек</span>
@@ -831,44 +926,53 @@
                 <span id="durAudio_anger">~01:15</span>
               </div>
               <div class="guide-status" id="statusAudio_anger"></div>
-              <audio id="elAudio_anger" preload="metadata" src="./anger_stop.mp3"></audio>
+              <audio id="elAudio_anger" preload="none" src="./anger_stop.mp3"></audio>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="anger_audio">☆ Мне это помогает</button>
             </div>
           </div>
 
-          <div class="card anger-card">
+          <div class="card anger-card" id="card_anger_pause">
             <div class="card-title">
-              <span>✋ 1. Таймер-пауза STOP</span>
+              <span>✋ 1. Пауза на минуту перед действием</span>
               <div style="display:flex;gap:4px;">
-                <button type="button" class="chip active" id="stop60Chip" style="padding:3px 9px;">60 сек</button>
-                <button type="button" class="chip" id="stop90Chip" style="padding:3px 9px;">90 сек</button>
+                <button type="button" class="chip active" id="pause60Chip" style="padding:3px 9px;">60 сек</button>
+                <button type="button" class="chip" id="pause90Chip" style="padding:3px 9px;">90 сек</button>
               </div>
             </div>
-            <div class="small" style="font-weight:700;color:var(--anger);margin-bottom:4px;">Не отправляйте это сообщение и не принимайте решений прямо сейчас.</div>
-            <div class="timer-display" id="stopTimerDisplay" style="color:var(--anger);">01:00</div>
-            <button type="button" class="btn btn-anger btn-sm" id="stopTimerBtn" style="width:100%;margin-bottom:8px;">Запустить паузу</button>
-            <div class="stop-steps">
-              <div class="stop-box"><b>С — Стоп</b>Уберите руки от клавиатуры и телефона.</div>
-              <div class="stop-box"><b>Т — Шаг назад</b>Сделайте один глубокий выдох и паузу.</div>
-              <div class="stop-box"><b>О — Осмотрись</b>Что сейчас происходит в теле и по фактам?</div>
-              <div class="stop-box"><b>П — Осознанно</b>Какое действие поможет мне через час?</div>
+            <div class="small" style="font-weight:700;color:var(--anger);margin-bottom:4px;">Не отправляйте это сообщение и не принимайте решений сгоряча прямо сейчас.</div>
+            <div class="timer-display" id="pauseTimerDisplay" style="color:var(--anger);">01:00</div>
+            <button type="button" class="btn btn-anger btn-sm" id="pauseTimerBtn" style="width:100%;margin-bottom:8px;">Запустить паузу</button>
+            <div class="pause-steps">
+              <div class="pause-box"><b>1. Остановитесь</b>Уберите руки от клавиатуры и телефона.</div>
+              <div class="pause-box"><b>2. Шаг назад</b>Сделайте один глубокий выдох и паузу.</div>
+              <div class="pause-box"><b>3. Осмотритесь</b>Что сейчас происходит в теле и по фактам?</div>
+              <div class="pause-box"><b>4. Спокойный выбор</b>Какое действие поможет мне через час?</div>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="anger_pause">☆ Мне это помогает</button>
             </div>
           </div>
 
-          <div class="card anger-card">
+          <div class="card anger-card" id="card_anger_muscle">
             <div class="card-title">
-              <span>💪 2. Мышечный сброс (PMR-мини)</span>
-              <span class="small muted" id="pmrCycleLabel">Цикл 0 / 3</span>
+              <span>💪 2. Сбросить напряжение через мышцы</span>
+              <span class="small muted" id="muscleCycleLabel">Цикл 0 / 3</span>
             </div>
-            <div class="pmr-stage" id="pmrStage">
-              <div id="pmrInstruction" style="font-weight:700;font-size:14.5px;margin-bottom:4px;">3 цикла: 5 сек сильного сжатия → 10 сек резкого сброса</div>
-              <div id="pmrCountdown" style="font-size:24px;font-weight:800;color:var(--anger);">—</div>
+            <div class="muscle-stage" id="muscleStage">
+              <div id="muscleInstruction" style="font-weight:700;font-size:14.5px;margin-bottom:4px;">3 цикла: 5 сек сильного сжатия - 10 сек резкого сброса</div>
+              <div id="muscleCountdown" style="font-size:24px;font-weight:800;color:var(--anger);">-</div>
             </div>
-            <button type="button" class="btn btn-anger btn-sm" id="pmrToggleBtn" style="width:100%;">Начать мышечный сброс</button>
+            <button type="button" class="btn btn-anger btn-sm" id="muscleToggleBtn" style="width:100%;">Начать мышечный сброс</button>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="anger_muscle">☆ Мне это помогает</button>
+            </div>
           </div>
 
-          <div class="card anger-card">
-            <div class="card-title"><span>🔥 3. Выпуск пара + проверка реальности</span></div>
-            <div class="muted small" style="margin-bottom:7px;">Выгрузите всё без цензуры — текст <b>никогда не сохраняется</b> и мгновенно исчезнет по кнопке.</div>
+          <div class="card anger-card" id="card_anger_burn">
+            <div class="card-title"><span>🔥 3. Выпустить пар и проверить границы</span></div>
+            <div class="muted small" style="margin-bottom:7px;">Выгрузите всё без цензуры - текст <b>никогда не сохраняется</b> и мгновенно исчезнет по кнопке.</div>
             <textarea id="burnTextarea" placeholder="Напишите всё, что кипит внутри прямо сейчас..."></textarea>
             <button type="button" class="btn btn-danger btn-sm" id="burnBtn" style="width:100%;margin:8px 0 12px;">🔥 Сжечь без следа</button>
 
@@ -877,17 +981,20 @@
               <input type="text" id="angerInsightInput" placeholder="Короткая заметка (необязательно)..." />
               <button type="button" class="btn btn-sm btn-secondary" id="angerSaveInsightBtn" style="white-space:nowrap;">+ В копилку</button>
             </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="anger_burn">☆ Мне это помогает</button>
+            </div>
           </div>
         </div>
 
         <!-- ВЕТКА 3: СТУПОР -->
         <div id="branch-freeze" style="display:none;">
           <div class="anchor-box">
-            <div class="anchor-text" id="freezeAnchorText">Ступор — это не лень и не слабость, а перегрузка нервной системы. Сейчас достаточно самого крошечного движения.</div>
+            <div class="anchor-text" id="freezeAnchorText">Ступор - это не лень и не слабость, а перегрузка нервной системы. Сейчас достаточно самого крошечного движения.</div>
             <button type="button" class="icon-btn" id="nextFreezeAnchorBtn" title="Другая поддерживающая фраза">↻</button>
           </div>
 
-          <div class="card freeze-card">
+          <div class="card freeze-card" id="card_freeze_audio">
             <div class="card-title">
               <span>🎧 Голос психолога: Ступор</span>
               <span class="tag-pill">~75 сек</span>
@@ -906,13 +1013,16 @@
                 <span id="durAudio_freeze">~01:15</span>
               </div>
               <div class="guide-status" id="statusAudio_freeze"></div>
-              <audio id="elAudio_freeze" preload="metadata" src="./freeze_step.mp3"></audio>
+              <audio id="elAudio_freeze" preload="none" src="./freeze_step.mp3"></audio>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="freeze_audio">☆ Мне это помогает</button>
             </div>
           </div>
 
-          <div class="card freeze-card">
+          <div class="card freeze-card" id="card_freeze_body">
             <div class="card-title">
-              <span>🦶 1. Телесный перезапуск</span>
+              <span>🦶 1. Мягкий перезапуск тела</span>
               <span class="tag-pill" id="bodyTimerLabel">00:20</span>
             </div>
             <div class="muted small" style="margin-bottom:8px;">Выберите одно простое физическое действие прямо сейчас:</div>
@@ -923,14 +1033,17 @@
               <button type="button" class="chip" data-body="Подойти к окну и посмотреть вдаль">Посмотреть в окно</button>
             </div>
             <button type="button" class="btn btn-freeze btn-sm" id="bodyTimerBtn" style="width:100%;">Сделать сейчас (20 сек)</button>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="freeze_body">☆ Мне это помогает</button>
+            </div>
           </div>
 
-          <div class="card freeze-card">
+          <div class="card freeze-card" id="card_freeze_micro">
             <div class="card-title">
-              <span>🌱 2. Противоположное действие (2 минуты)</span>
+              <span>🌱 2. Один маленький шаг на 2 минуты</span>
               <span class="tag-pill" id="microTimerLabel">02:00</span>
             </div>
-            <div class="muted small" style="margin-bottom:8px;">Не нужно решать всю задачу целиком. Выберите крошечный шаг на 2 минуты — <b>после сигнала можно официально остановиться</b>.</div>
+            <div class="muted small" style="margin-bottom:8px;">Не нужно решать всю задачу целиком. Выберите крошечное дело на 2 минуты - <b>после сигнала можно официально остановиться</b>.</div>
             <div class="chips" id="microStepChips">
               <button type="button" class="chip" data-step="Просто открыть нужный файл или документ">Открыть 1 файл</button>
               <button type="button" class="chip" data-step="Пойти умыться тёплой или прохладной водой">Умыться</button>
@@ -939,10 +1052,13 @@
             </div>
             <input type="text" id="microStepInput" placeholder="Или впишите свой крошечный шаг на 2 минуты..." style="margin-bottom:9px;" />
             <button type="button" class="btn btn-freeze btn-sm" id="microTimerBtn" style="width:100%;">Запустить таймер на 2 минуты</button>
+            <div class="card-foot">
+              <button type="button" class="help-btn" data-helpful="freeze_micro">☆ Мне это помогает</button>
+            </div>
           </div>
         </div>
 
-        <!-- ОБЩИЙ ФИНАЛ ВСЕХ ВЕТОК: ПРОВЕРКА В 1 ТАП -->
+        <!-- ОБЩИЙ ФИНАЛ ВСЕХ ВЕТОК: ПРОВЕРКА "БЫЛО - СТАЛО" -->
         <div class="card accent-border" id="checkinCard">
           <div class="card-title"><span>✨ Как вы сейчас после практики?</span></div>
           <div class="btn-row">
@@ -950,19 +1066,27 @@
             <button type="button" class="btn btn-secondary btn-sm" id="stillHardBtn">Всё ещё тяжело</button>
           </div>
 
-          <!-- Если стало легче -->
+          <!-- Если стало легче: замер "Было - стало" -->
           <div id="betterPanel" style="display:none;margin-top:12px;padding-top:11px;border-top:1px solid var(--border-soft);">
-            <div class="small" style="color:var(--success);font-weight:700;margin-bottom:7px;">Отлично. Вы помогли своей нервной системе пройти волну.</div>
-            <div class="muted small" style="margin-bottom:7px;">Хотите коротко зафиксировать, что стало триггером, чтобы потом обсудить на сессии?</div>
+            <div class="delta-box">
+              <div class="delta-score" id="beforeAfterSummary">Было 5/10 - стало 3/10 (-2)</div>
+              <div class="slider-head" style="margin-bottom:4px;">
+                <span class="small muted">А на сколько баллов напряжение сейчас?</span>
+                <span class="tag-pill green" id="afterIntensityBadge">3 / 10</span>
+              </div>
+              <input type="range" id="afterIntensitySlider" min="1" max="10" value="3" />
+            </div>
+
+            <div class="muted small" style="margin-bottom:7px;">Хотите коротко записать, что запустило эту волну, чтобы потом обсудить на сессии?</div>
             <div style="display:flex;gap:7px;">
-              <input type="text" id="checkinTriggerInput" placeholder="Что запустило эту волну? (по желанию)" />
+              <input type="text" id="checkinTriggerInput" placeholder="Что стало причиной? (по желанию)" />
               <button type="button" class="btn btn-sm btn-primary" id="saveTriggerBagBtn" style="width:auto;white-space:nowrap;">🎒 В копилку</button>
             </div>
           </div>
 
           <!-- Если всё ещё тяжело -->
           <div id="hardPanel" style="display:none;margin-top:12px;padding-top:11px;border-top:1px solid var(--border-soft);">
-            <div class="muted small" style="margin-bottom:9px;">Ничего страшного — сильные волны не всегда спадают с первой попытки. Можно повторить дыхание, переключиться на другую технику или прямо сейчас позвонить на бесплатную круглосуточную линию поддержки:</div>
+            <div class="muted small" style="margin-bottom:9px;">Ничего страшного - сильные волны не всегда спадают с первой попытки. Можно повторить дыхание, попробовать другое упражнение или прямо сейчас позвонить на бесплатную круглосуточную линию поддержки:</div>
             <a class="crisis-item" href="tel:+74959895050"><span>Экстренная помощь МЧС</span><span class="crisis-num">+7 (495) 989-50-50</span></a>
             <a class="crisis-item" href="tel:88003334434"><span>Всероссийская линия доверия</span><span class="crisis-num">8-800-333-44-34</span></a>
             <a class="crisis-item" href="tel:88002000122"><span>Единый телефон доверия</span><span class="crisis-num">8-800-2000-122</span></a>
@@ -985,7 +1109,7 @@
             <span>🎒 Копилка к сессии</span>
             <span class="tag-pill gold" id="bagCountPill">0 тем</span>
           </div>
-          <div class="muted small" style="margin-bottom:10px;">Сохраняйте триггеры, инсайты и то, что помогло в моменте — перед встречей можно скопировать готовую повестку.</div>
+          <div class="muted small" style="margin-bottom:10px;">Сохраняйте триггеры, наблюдения и то, что помогло в моменте - перед встречей можно скопировать готовую повестку.</div>
 
           <div class="chips" id="bagTagChips">
             <button type="button" class="chip active" data-bagtag="Триггер">⚡ Триггер</button>
@@ -1014,11 +1138,19 @@
             <div class="stat-box"><div class="stat-val" id="stFreeze7">0</div><div class="stat-lbl">🪨 Ступор / пустота</div></div>
             <div class="stat-box"><div class="stat-val" id="stBetter7">0</div><div class="stat-lbl">✓ Стало легче</div></div>
           </div>
+          <div class="stat-delta-banner" id="stDeltaBanner"></div>
           <div class="muted small" id="stSummaryHint" style="margin-bottom:10px;"></div>
           <div class="btn-row">
             <button type="button" class="btn btn-sm btn-outline" id="copyStatsBtn">📋 Скопировать сводку</button>
             <button type="button" class="btn btn-sm btn-secondary" id="sendStatsBtn">✉️ Отправить Денису</button>
           </div>
+        </div>
+
+        <!-- Умная карточка заботы при тяжёлой неделе -->
+        <div class="card care-card" id="careSupportCard" style="display:none;">
+          <div class="card-title"><span>💛 Бережное напоминание</span></div>
+          <div class="small" style="margin-bottom:10px;">Похоже, эта неделя выдалась непростой. Упражнения помогают переждать острую волну, но с самой причиной проще и спокойнее разобраться вместе на встрече.</div>
+          <button type="button" class="btn btn-sm btn-primary" id="careContactBtn">Написать Денису</button>
         </div>
       </div>
     </section>
@@ -1028,8 +1160,8 @@
       <!-- Связка экосистемы со Сейфом -->
       <div class="card accent-border" style="background:var(--primary-light);">
         <div class="card-title"><span>🌙 Тревога мешает уснуть ночью?</span></div>
-        <div class="muted small" style="margin-bottom:10px;">Для вечерней руминации и сна есть второй бесплатный инструмент Дениса — «Сейф ночных мыслей» с запиранием мыслей до утра и офлайн-звуками сна.</div>
-        <button type="button" class="btn btn-primary btn-sm" id="openVaultLinkBtn">Открыть «Сейф ночных мыслей» →</button>
+        <div class="muted small" style="margin-bottom:10px;">Для вечерних навязчивых мыслей и сна есть второй бесплатный инструмент Дениса - "Сейф ночных мыслей" с запиранием мыслей до утра и офлайн-звуками сна.</div>
+        <button type="button" class="btn btn-primary btn-sm" id="openVaultLinkBtn">Открыть "Сейф ночных мыслей" →</button>
       </div>
 
       <!-- Офлайн PWA -->
@@ -1038,15 +1170,15 @@
           <span>📱 Офлайн-режим (PWA)</span>
           <span class="tag-pill green" id="pwaStatusBadge">Проверка...</span>
         </div>
-        <div class="muted small" style="margin-bottom:10px;">Добавьте «Точку опоры» на экран «Домой» — приложение откроется за секунду даже в метро, на работе или при сбоях интернета.</div>
-        <button type="button" class="btn btn-outline btn-sm" id="installPwaBtn" style="display:none;width:100%;margin-bottom:8px;">📲 Установить на экран «Домой»</button>
-        <div class="muted small">На iPhone: откройте ссылку в Safari → «Поделиться» → «На экран «Домой»». На Android: меню браузера (⋮) → «Добавить на главный экран».</div>
+        <div class="muted small" style="margin-bottom:10px;">Добавьте "Точку опоры" на экран "Домой" - приложение откроется за секунду даже в метро, на работе или при сбоях интернета.</div>
+        <button type="button" class="btn btn-outline btn-sm" id="installPwaBtn" style="display:none;width:100%;margin-bottom:8px;">📲 Установить на экран "Домой"</button>
+        <div class="muted small">На iPhone: откройте ссылку в Safari - "Поделиться" - "На экран Домой". На Android: меню браузера (⋮) - "Добавить на главный экран".</div>
       </div>
 
       <!-- Консультация Дениса -->
       <div class="card">
         <div class="card-title"><span>👤 Психолог Денис Дерябкин</span></div>
-        <div class="muted small" style="margin-bottom:10px;">Инструменты самопомощи помогают пройти острый пик, но если такие состояния повторяются часто — бережная работа с психологом даст устойчивый результат.</div>
+        <div class="muted small" style="margin-bottom:10px;">Инструменты самопомощи помогают пройти острый пик, но если такие состояния повторяются часто - бережная работа с психологом даст устойчивый результат.</div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="bookDenisBtn">Записаться к Денису</button>
           <button type="button" class="btn btn-secondary btn-sm" id="shareAppBtn">Поделиться</button>
@@ -1069,7 +1201,7 @@
       <!-- Резервная копия и удаление -->
       <div class="card">
         <div class="card-title"><span>💾 Резервная копия и удаление</span></div>
-        <div class="muted small" style="margin-bottom:10px;">Вы можете сохранить «Копилку к сессии» и статистику эпизодов в файл `.json` или полностью очистить данные с устройства.</div>
+        <div class="muted small" style="margin-bottom:10px;">Вы можете сохранить "Копилку к сессии" и статистику эпизодов в файл .json или полностью очистить данные с устройства.</div>
         <div class="btn-row" style="margin-bottom:8px;">
           <button type="button" class="btn btn-sm btn-secondary" id="exportJsonBtn">⬇ Скачать (.json)</button>
           <button type="button" class="btn btn-sm btn-secondary" id="importJsonBtn">⬆ Восстановить</button>
@@ -1081,8 +1213,8 @@
       <!-- Приватность, границы и 4 кризисные линии -->
       <div class="card crisis-card" id="settingsCrisisCard">
         <div class="card-title"><span>🛡 Приватность, границы и помощь 24/7</span></div>
-        <p class="muted small" style="margin:0 0 8px;"><b>Приватность:</b> заметки в «Копилке к сессии» и отметки эпизодов хранятся только локально на вашем устройстве (`localStorage`) и никуда не отправляются. Поле «Выпуск пара» вообще не сохраняется. Подключена обезличенная Яндекс.Метрика (115109930) без Вебвизора.</p>
-        <p class="muted small" style="margin:0 0 10px;"><b>Границы самопомощи:</b> «Точка опоры» — инструмент психологической самопомощи на основе навыков DBT. Не является медицинской услугой, постановкой диагноза и не заменяет врача или психотерапию.</p>
+        <p class="muted small" style="margin:0 0 8px;"><b>Приватность:</b> заметки в "Копилке к сессии" и отметки эпизодов хранятся только локально на вашем устройстве и никуда не отправляются. Поле "Выпустить пар" вообще не сохраняется. Подключена обезличенная Яндекс.Метрика (115109930) без Вебвизора.</p>
+        <p class="muted small" style="margin:0 0 10px;"><b>Границы самопомощи:</b> "Точка опоры" - инструмент психологической самопомощи на основе проверенных техник саморегуляции. Не является медицинской услугой, постановкой диагноза и не заменяет врача или психотерапию.</p>
         <div class="small" style="font-weight:800;color:var(--danger);margin-bottom:7px;">Бесплатные круглосуточные линии помощи 24/7:</div>
         <a class="crisis-item" href="tel:+74959895050"><span>Экстренная помощь МЧС</span><span class="crisis-num">+7 (495) 989-50-50</span></a>
         <a class="crisis-item" href="tel:88003334434"><span>Всероссийская линия доверия</span><span class="crisis-num">8-800-333-44-34</span></a>
@@ -1123,7 +1255,7 @@
       const PLATFORM = 'tg';
       const VAULT_URL = 'https://t.me/DeryabkinVaultBot';
       const CONTACT_URL = 'https://vk.ru/denderyabkin';
-      const CONTACT_HINT = 'Текст скопирован! Откроется страница Дениса — вставьте сообщение или напишите в Telegram.';
+      const CONTACT_HINT = 'Текст скопирован! Откроется страница Дениса - вставьте сообщение или напишите в Telegram.';
       const STORAGE_KEY = 'tochka_opory_state_v1';
 
       const STATE_LABELS = {
@@ -1132,37 +1264,103 @@
         freeze: 'Ступор / оцепенение'
       };
 
+      const TOOL_META = {
+        panic_audio: { label: 'Голос психолога: Паника', branch: 'panic', cardId: 'card_panic_audio' },
+        panic_cold: { label: 'Холодная вода (30 сек)', branch: 'panic', cardId: 'card_panic_cold' },
+        panic_breath: { label: 'Спокойный двойной вдох', branch: 'panic', cardId: 'card_panic_breath' },
+        panic_ground: { label: 'Заземление "3-2-1"', branch: 'panic', cardId: 'card_panic_ground' },
+        panic_wave: { label: '90 секунд - переждать волну', branch: 'panic', cardId: 'card_panic_wave' },
+        anger_audio: { label: 'Голос психолога: Злость', branch: 'anger', cardId: 'card_anger_audio' },
+        anger_pause: { label: 'Пауза на минуту', branch: 'anger', cardId: 'card_anger_pause' },
+        anger_muscle: { label: 'Сброс напряжения через мышцы', branch: 'anger', cardId: 'card_anger_muscle' },
+        anger_burn: { label: 'Выпустить пар и сжечь', branch: 'anger', cardId: 'card_anger_burn' },
+        freeze_audio: { label: 'Голос психолога: Ступор', branch: 'freeze', cardId: 'card_freeze_audio' },
+        freeze_body: { label: 'Мягкий перезапуск тела', branch: 'freeze', cardId: 'card_freeze_body' },
+        freeze_micro: { label: 'Маленький шаг на 2 минуты', branch: 'freeze', cardId: 'card_freeze_micro' }
+      };
+
       const FREEZE_ANCHORS = [
-        'Ступор — это не лень и не слабость, а перегрузка нервной системы. Сейчас достаточно самого крошечного движения.',
+        'Ступор - это не лень и не слабость, а перегрузка нервной системы. Сейчас достаточно самого крошечного движения.',
         'Вам не нужно делать всю большую задачу целиком. Достаточно одного шага ровно на две минуты.',
-        'Когда сил мало, ругать себя — значит забирать последние ресурсы. Попробуйте отнестись к себе как к уставшему другу.',
-        'Действие часто приходит раньше мотивации. Сначала крошечный шаг — и только потом появляется энергия.',
-        'Даже открыть документ или выпить стакан воды — это уже выход из оцепенения и реальная победа.'
+        'Когда сил мало, ругать себя - значит забирать последние ресурсы. Попробуйте отнестись к себе как к уставшему другу.',
+        'Действие часто приходит раньше мотивации. Сначала крошечный шаг - и только потом появляется энергия.',
+        'Даже открыть документ или выпить стакан воды - это уже выход из оцепенения и реальная победа.'
       ];
 
       const DEFAULT_STATE = {
         darkTheme: false,
+        soundEnabled: true,
         pin: '',
-        episodes: [], // { id, branch, intensity, outcome, createdAt }
-        sessionBag: [], // { id, text, tag, createdAt, discussed }
+        episodes: [],
+        sessionBag: [],
+        helpfulTools: {},
         freezeAnchorIdx: 0
       };
 
       let state = loadState();
       let currentBranch = null;
+      let currentEpisodeId = null;
+      let lastUsedTool = null;
+      let sessionMarkedTools = new Set();
       let selectedBagTag = 'Триггер';
       let deferredPwaPrompt = null;
+      let audioCtx = null;
 
-      // Active timers handles so we clean up cleanly when switching views
       const timers = {
         cold: null,
         breath: null,
         wave: null,
-        stop: null,
-        pmr: null,
+        pause: null,
+        muscle: null,
         body: null,
         micro: null
       };
+
+      // Soft Web Audio chimes (offline, zero weight)
+      function ensureAudioCtx() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playChime(type) {
+        if (!state.soundEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const scheduleNote = (freq, startOffset, duration, peakGain) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            gain.gain.setValueAtTime(0.0001, now + startOffset);
+            gain.gain.exponentialRampToValueAtTime(peakGain, now + startOffset + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + duration + 0.03);
+          };
+
+          if (type === 'done') {
+            scheduleNote(523.25, 0.00, 0.55, 0.12);
+            scheduleNote(659.25, 0.16, 0.75, 0.11);
+          } else if (type === 'tense') {
+            scheduleNote(329.63, 0.00, 0.28, 0.09);
+          } else if (type === 'relax') {
+            scheduleNote(440.00, 0.00, 0.42, 0.09);
+          } else {
+            scheduleNote(392.00, 0.00, 0.25, 0.07);
+          }
+        } catch (e) {}
+      }
 
       function initPlatform() {
         try {
@@ -1260,7 +1458,10 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw) || {});
+          const parsed = JSON.parse(raw) || {};
+          const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          if (!merged.helpfulTools || typeof merged.helpfulTools !== 'object') merged.helpfulTools = {};
+          return merged;
         } catch (e) {
           return JSON.parse(JSON.stringify(DEFAULT_STATE));
         }
@@ -1282,11 +1483,66 @@
       function applyTheme() {
         document.body.classList.toggle('dark-theme', !!state.darkTheme);
         const btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = state.darkTheme ? '☀️ Светлая' : '🌙 Тёмная';
+        if (btn) btn.textContent = state.darkTheme ? '☀️' : '🌙';
         syncPlatformColors();
       }
 
-      // Stop all active timers & audio when leaving a branch
+      function applySoundUI() {
+        const btn = document.getElementById('soundToggleBtn');
+        if (!btn) return;
+        btn.textContent = state.soundEnabled ? '🔔 Звук' : '🔕 Тихо';
+        btn.classList.toggle('muted-btn', !state.soundEnabled);
+      }
+
+      // Favorite / helpful tools
+      function getTopHelpfulToolId() {
+        let bestId = null;
+        let bestCount = 0;
+        Object.keys(state.helpfulTools || {}).forEach((id) => {
+          const cnt = state.helpfulTools[id] || 0;
+          if (cnt > bestCount && TOOL_META[id]) {
+            bestCount = cnt;
+            bestId = id;
+          }
+        });
+        return bestId;
+      }
+
+      function renderFavoriteCard() {
+        const card = document.getElementById('favoriteToolCard');
+        const nameEl = document.getElementById('favoriteToolName');
+        const topId = getTopHelpfulToolId();
+        if (!topId || !TOOL_META[topId]) {
+          card.style.display = 'none';
+          return;
+        }
+        nameEl.textContent = TOOL_META[topId].label;
+        card.dataset.toolId = topId;
+        card.style.display = 'flex';
+      }
+
+      function markToolHelpful(toolId, showFeedback) {
+        if (!toolId || !TOOL_META[toolId]) return;
+        state.helpfulTools[toolId] = (state.helpfulTools[toolId] || 0) + 1;
+        sessionMarkedTools.add(toolId);
+        saveState();
+        renderFavoriteCard();
+        updateHelpfulButtonsUI();
+        if (showFeedback) {
+          haptic('light');
+          showToast(`Запомнил: "${TOOL_META[toolId].label}" вам помогает`);
+        }
+      }
+
+      function updateHelpfulButtonsUI() {
+        document.querySelectorAll('.help-btn[data-helpful]').forEach((btn) => {
+          const id = btn.dataset.helpful;
+          const marked = sessionMarkedTools.has(id);
+          btn.classList.toggle('saved', marked);
+          btn.textContent = marked ? '★ Отмечено, что помогает' : '☆ Мне это помогает';
+        });
+      }
+
       function stopAllActivities() {
         Object.keys(timers).forEach((k) => {
           if (timers[k]) { clearInterval(timers[k]); timers[k] = null; }
@@ -1297,17 +1553,15 @@
           if (a && !a.paused) a.pause();
           if (p) p.textContent = '▶';
         });
-        // Reset UI labels cleanly
         resetColdTimerUI();
         resetBreathUI();
         resetWaveTimerUI();
-        resetStopTimerUI();
-        resetPmrUI();
+        resetPauseTimerUI();
+        resetMuscleUI();
         resetBodyTimerUI();
         resetMicroTimerUI();
       }
 
-      // Navigation
       function switchTab(tab) {
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
@@ -1334,10 +1588,14 @@
         if (sub === 'stats') renderStats7();
       }
 
-      // Open / close branch
-      function openBranch(branch) {
+      function openBranch(branch, focusCardId) {
         stopAllActivities();
         currentBranch = branch;
+        currentEpisodeId = null;
+        lastUsedTool = null;
+        sessionMarkedTools = new Set();
+        updateHelpfulButtonsUI();
+
         document.getElementById('homeSelectorView').style.display = 'none';
         document.getElementById('branchViewWrap').style.display = 'block';
 
@@ -1355,18 +1613,31 @@
 
         haptic('medium');
         reachGoal('tochka_' + branch);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (focusCardId) {
+          setTimeout(() => {
+            const cardEl = document.getElementById(focusCardId);
+            if (cardEl) {
+              cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              cardEl.classList.add('highlight-pulse');
+              setTimeout(() => cardEl.classList.remove('highlight-pulse'), 1800);
+            }
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
 
       function closeBranch() {
         stopAllActivities();
         currentBranch = null;
+        currentEpisodeId = null;
         document.getElementById('branchViewWrap').style.display = 'none';
         document.getElementById('homeSelectorView').style.display = 'block';
+        renderFavoriteCard();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Intensity slider color
       function updateIntensityUI() {
         const val = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
         const badge = document.getElementById('intensityBadge');
@@ -1383,7 +1654,28 @@
         }
       }
 
-      // Audio guide player setup (panic_anchor.mp3, anger_stop.mp3, freeze_step.mp3)
+      function updateBeforeAfterUI() {
+        const before = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
+        const after = parseInt(document.getElementById('afterIntensitySlider').value, 10) || 1;
+        const diff = before - after;
+        document.getElementById('afterIntensityBadge').textContent = `${after} / 10`;
+        const summaryEl = document.getElementById('beforeAfterSummary');
+        if (diff > 0) {
+          summaryEl.textContent = `Было ${before}/10 - стало ${after}/10 (-${diff})`;
+        } else if (diff === 0) {
+          summaryEl.textContent = `Было ${before}/10 - осталось ${after}/10, волна под контролем`;
+        } else {
+          summaryEl.textContent = `Было ${before}/10 - сейчас ${after}/10`;
+        }
+        if (currentEpisodeId) {
+          const ep = state.episodes.find((e) => e.id === currentEpisodeId);
+          if (ep) {
+            ep.afterIntensity = after;
+            saveState();
+          }
+        }
+      }
+
       function setupAudioGuide(branch) {
         const audio = document.getElementById('elAudio_' + branch);
         const btn = document.getElementById('playAudio_' + branch);
@@ -1419,6 +1711,7 @@
           }
         });
         btn.addEventListener('click', () => {
+          lastUsedTool = branch + '_audio';
           ['panic', 'anger', 'freeze'].forEach((other) => {
             if (other !== branch) {
               const oa = document.getElementById('elAudio_' + other);
@@ -1434,7 +1727,7 @@
               statusEl.style.display = 'none';
               reachGoal('tochka_audio_play');
             }).catch(() => {
-              statusEl.textContent = 'Аудиозапись скоро появится — пока воспользуйтесь интерактивными шагами ниже.';
+              statusEl.textContent = 'Аудиозапись не загрузилась - проверьте сеть или воспользуйтесь шагами ниже.';
               statusEl.style.display = 'block';
             });
           } else {
@@ -1444,19 +1737,22 @@
         });
       }
 
-      // === PANIC TIMERS ===
+      // Panic timers
       function resetColdTimerUI() {
         document.getElementById('coldTimerLabel').textContent = '00:30';
         document.getElementById('coldTimerBtn').textContent = 'Запустить таймер 30 сек';
       }
       function toggleColdTimer() {
+        ensureAudioCtx();
         if (timers.cold) {
           clearInterval(timers.cold); timers.cold = null;
           resetColdTimerUI(); return;
         }
+        lastUsedTool = 'panic_cold';
         let left = 30;
         document.getElementById('coldTimerBtn').textContent = 'Остановить';
         haptic('light');
+        playChime('tick');
         timers.cold = setInterval(() => {
           left--;
           document.getElementById('coldTimerLabel').textContent = fmtMMSS(left);
@@ -1464,6 +1760,7 @@
             clearInterval(timers.cold); timers.cold = null;
             document.getElementById('coldTimerBtn').textContent = 'Повторить 30 сек';
             haptic('medium');
+            playChime('done');
             showToast('30 секунд прошли. Заметьте, как чуть замедлился пульс.');
           }
         }, 1000);
@@ -1473,19 +1770,21 @@
         const c = document.getElementById('breathCircle');
         c.className = 'breath-circle';
         document.getElementById('breathPhase').textContent = 'Готовы';
-        document.getElementById('breathCount').textContent = '—';
+        document.getElementById('breathCount').textContent = '-';
         document.getElementById('breathCycleLabel').textContent = 'Цикл 0 / 5';
         document.getElementById('toggleBreathBtn').textContent = 'Начать дыхание';
       }
       function toggleBreath() {
+        ensureAudioCtx();
         if (timers.breath) {
           clearInterval(timers.breath); timers.breath = null;
           resetBreathUI(); return;
         }
+        lastUsedTool = 'panic_breath';
         const phases = [
-          { name: 'Вдох носом', sec: 3, cls: 'inhale' },
-          { name: 'Короткий довдох', sec: 1, cls: 'topup' },
-          { name: 'Длинный выдох', sec: 6, cls: 'exhale' }
+          { name: 'Вдох носом', sec: 3, cls: 'inhale', sound: 'tick' },
+          { name: 'Короткий довдох', sec: 1, cls: 'topup', sound: null },
+          { name: 'Длинный выдох', sec: 6, cls: 'exhale', sound: 'relax' }
         ];
         let pIdx = 0;
         let left = phases[0].sec;
@@ -1501,6 +1800,7 @@
         };
         render();
         haptic('light');
+        playChime('tick');
 
         timers.breath = setInterval(() => {
           left--;
@@ -1516,12 +1816,14 @@
                 document.getElementById('breathCount').textContent = '✓';
                 document.getElementById('toggleBreathBtn').textContent = 'Ещё 5 циклов';
                 haptic('medium');
+                playChime('done');
                 showToast('5 циклов двойного вдоха завершены.');
                 return;
               }
             }
             left = phases[pIdx].sec;
             haptic('light');
+            if (phases[pIdx].sound) playChime(phases[pIdx].sound);
           }
           render();
         }, 1000);
@@ -1532,13 +1834,16 @@
         document.getElementById('waveTimerBtn').textContent = 'Переждать 90 секунд';
       }
       function toggleWaveTimer() {
+        ensureAudioCtx();
         if (timers.wave) {
           clearInterval(timers.wave); timers.wave = null;
           resetWaveTimerUI(); return;
         }
+        lastUsedTool = 'panic_wave';
         let left = 90;
         document.getElementById('waveTimerBtn').textContent = 'Остановить';
         haptic('light');
+        playChime('tick');
         timers.wave = setInterval(() => {
           left--;
           document.getElementById('waveTimerLabel').textContent = fmtMMSS(left);
@@ -1546,96 +1851,107 @@
             clearInterval(timers.wave); timers.wave = null;
             document.getElementById('waveTimerBtn').textContent = 'Повторить 90 сек';
             haptic('medium');
-            showToast('90 секунд прошли — волна адреналина идёт на спад.');
+            playChime('done');
+            showToast('90 секунд прошли - волна напряжения идёт на спад.');
           }
         }, 1000);
       }
 
-      // === ANGER TIMERS & BURN ===
-      let stopDuration = 60;
-      function resetStopTimerUI() {
-        document.getElementById('stopTimerDisplay').textContent = fmtMMSS(stopDuration);
-        document.getElementById('stopTimerBtn').textContent = 'Запустить паузу';
+      // Anger timers & burn
+      let pauseDuration = 60;
+      function resetPauseTimerUI() {
+        document.getElementById('pauseTimerDisplay').textContent = fmtMMSS(pauseDuration);
+        document.getElementById('pauseTimerBtn').textContent = 'Запустить паузу';
       }
-      function toggleStopTimer() {
-        if (timers.stop) {
-          clearInterval(timers.stop); timers.stop = null;
-          resetStopTimerUI(); return;
+      function togglePauseTimer() {
+        ensureAudioCtx();
+        if (timers.pause) {
+          clearInterval(timers.pause); timers.pause = null;
+          resetPauseTimerUI(); return;
         }
-        let left = stopDuration;
-        document.getElementById('stopTimerDisplay').textContent = fmtMMSS(left);
-        document.getElementById('stopTimerBtn').textContent = 'Остановить паузу';
+        lastUsedTool = 'anger_pause';
+        let left = pauseDuration;
+        document.getElementById('pauseTimerDisplay').textContent = fmtMMSS(left);
+        document.getElementById('pauseTimerBtn').textContent = 'Остановить паузу';
         haptic('medium');
-        timers.stop = setInterval(() => {
+        playChime('tick');
+        timers.pause = setInterval(() => {
           left--;
-          document.getElementById('stopTimerDisplay').textContent = fmtMMSS(left);
+          document.getElementById('pauseTimerDisplay').textContent = fmtMMSS(left);
           if (left <= 0) {
-            clearInterval(timers.stop); timers.stop = null;
-            document.getElementById('stopTimerBtn').textContent = 'Повторить паузу';
+            clearInterval(timers.pause); timers.pause = null;
+            document.getElementById('pauseTimerBtn').textContent = 'Повторить паузу';
             haptic('heavy');
+            playChime('done');
             showToast('Пауза завершена. Теперь вы выбираете действие, а не импульс.');
           }
         }, 1000);
       }
 
-      function resetPmrUI() {
-        const st = document.getElementById('pmrStage');
-        st.className = 'pmr-stage';
-        document.getElementById('pmrInstruction').textContent = '3 цикла: 5 сек сильного сжатия → 10 сек резкого сброса';
-        document.getElementById('pmrCountdown').textContent = '—';
-        document.getElementById('pmrCycleLabel').textContent = 'Цикл 0 / 3';
-        document.getElementById('pmrToggleBtn').textContent = 'Начать мышечный сброс';
+      function resetMuscleUI() {
+        const st = document.getElementById('muscleStage');
+        st.className = 'muscle-stage';
+        document.getElementById('muscleInstruction').textContent = '3 цикла: 5 сек сильного сжатия - 10 сек резкого сброса';
+        document.getElementById('muscleCountdown').textContent = '-';
+        document.getElementById('muscleCycleLabel').textContent = 'Цикл 0 / 3';
+        document.getElementById('muscleToggleBtn').textContent = 'Начать мышечный сброс';
       }
-      function togglePmr() {
-        if (timers.pmr) {
-          clearInterval(timers.pmr); timers.pmr = null;
-          resetPmrUI(); return;
+      function toggleMuscle() {
+        ensureAudioCtx();
+        if (timers.muscle) {
+          clearInterval(timers.muscle); timers.muscle = null;
+          resetMuscleUI(); return;
         }
+        lastUsedTool = 'anger_muscle';
         let cycle = 1;
-        let phase = 'tense'; // tense 5s, relax 10s
+        let phase = 'tense';
         let left = 5;
-        document.getElementById('pmrToggleBtn').textContent = 'Остановить';
+        document.getElementById('muscleToggleBtn').textContent = 'Остановить';
 
         const render = () => {
-          const st = document.getElementById('pmrStage');
-          st.className = 'pmr-stage ' + phase;
-          document.getElementById('pmrCycleLabel').textContent = `Цикл ${cycle} / 3`;
-          document.getElementById('pmrInstruction').textContent = phase === 'tense'
+          const st = document.getElementById('muscleStage');
+          st.className = 'muscle-stage ' + phase;
+          document.getElementById('muscleCycleLabel').textContent = `Цикл ${cycle} / 3`;
+          document.getElementById('muscleInstruction').textContent = phase === 'tense'
             ? 'Сильно сожмите кулаки и поднимите плечи вверх!'
             : 'Резко бросьте плечи, разожмите руки и выдохните со звуком.';
-          document.getElementById('pmrCountdown').textContent = `${left} сек`;
+          document.getElementById('muscleCountdown').textContent = `${left} сек`;
         };
         render();
         haptic('heavy');
+        playChime('tense');
 
-        timers.pmr = setInterval(() => {
+        timers.muscle = setInterval(() => {
           left--;
           if (left <= 0) {
             if (phase === 'tense') {
               phase = 'relax';
               left = 10;
               haptic('light');
+              playChime('relax');
             } else {
               cycle++;
               if (cycle > 3) {
-                clearInterval(timers.pmr); timers.pmr = null;
-                document.getElementById('pmrStage').className = 'pmr-stage relax';
-                document.getElementById('pmrInstruction').textContent = 'Готово! Почувствуйте тепло и тяжесть в кистях и плечах.';
-                document.getElementById('pmrCountdown').textContent = '✓';
-                document.getElementById('pmrToggleBtn').textContent = 'Повторить сброс';
+                clearInterval(timers.muscle); timers.muscle = null;
+                document.getElementById('muscleStage').className = 'muscle-stage relax';
+                document.getElementById('muscleInstruction').textContent = 'Готово! Почувствуйте тепло и тяжесть в кистях и плечах.';
+                document.getElementById('muscleCountdown').textContent = '✓';
+                document.getElementById('muscleToggleBtn').textContent = 'Повторить сброс';
                 haptic('medium');
+                playChime('done');
                 return;
               }
               phase = 'tense';
               left = 5;
               haptic('heavy');
+              playChime('tense');
             }
           }
           render();
         }, 1000);
       }
 
-      // === FREEZE TIMERS ===
+      // Freeze timers
       function renderFreezeAnchor(pickNew) {
         if (pickNew) {
           state.freezeAnchorIdx = (state.freezeAnchorIdx + 1) % FREEZE_ANCHORS.length;
@@ -1649,13 +1965,16 @@
         document.getElementById('bodyTimerBtn').textContent = 'Сделать сейчас (20 сек)';
       }
       function toggleBodyTimer() {
+        ensureAudioCtx();
         if (timers.body) {
           clearInterval(timers.body); timers.body = null;
           resetBodyTimerUI(); return;
         }
+        lastUsedTool = 'freeze_body';
         let left = 20;
         document.getElementById('bodyTimerBtn').textContent = 'Остановить';
         haptic('light');
+        playChime('tick');
         timers.body = setInterval(() => {
           left--;
           document.getElementById('bodyTimerLabel').textContent = fmtMMSS(left);
@@ -1663,7 +1982,8 @@
             clearInterval(timers.body); timers.body = null;
             document.getElementById('bodyTimerBtn').textContent = 'Отлично! Повторить';
             haptic('medium');
-            showToast('Тело получило сигнал движения. Теперь можно выбрать микро-шаг.');
+            playChime('done');
+            showToast('Тело получило сигнал движения. Теперь можно выбрать маленький шаг.');
           }
         }, 1000);
       }
@@ -1673,13 +1993,16 @@
         document.getElementById('microTimerBtn').textContent = 'Запустить таймер на 2 минуты';
       }
       function toggleMicroTimer() {
+        ensureAudioCtx();
         if (timers.micro) {
           clearInterval(timers.micro); timers.micro = null;
           resetMicroTimerUI(); return;
         }
+        lastUsedTool = 'freeze_micro';
         let left = 120;
         document.getElementById('microTimerBtn').textContent = 'Остановить';
         haptic('medium');
+        playChime('tick');
         timers.micro = setInterval(() => {
           left--;
           document.getElementById('microTimerLabel').textContent = fmtMMSS(left);
@@ -1687,12 +2010,13 @@
             clearInterval(timers.micro); timers.micro = null;
             document.getElementById('microTimerBtn').textContent = 'Сделать ещё 2 минуты';
             haptic('heavy');
+            playChime('done');
             showToast('2 минуты прошли! Вы можете официально остановиться или продолжить по желанию.');
           }
         }, 1000);
       }
 
-      // === SESSION BAG & STATS ===
+      // Session bag & stats
       function addBagItem(text, tag) {
         const clean = (text || '').trim();
         if (!clean) return false;
@@ -1729,7 +2053,7 @@
         const done = state.sessionBag.filter((b) => b.discussed);
 
         if (!state.sessionBag.length) {
-          wrap.innerHTML = '<div class="card" style="text-align:center;"><div class="muted small">Копилка пока пуста. Сохраняйте триггеры после практик или добавляйте заметки вручную выше.</div></div>';
+          wrap.innerHTML = '<div class="card" style="text-align:center;"><div class="muted small">Копилка пока пуста. Сохраняйте причины волн после практик или добавляйте заметки вручную выше.</div></div>';
           return;
         }
 
@@ -1767,7 +2091,7 @@
       function buildBagAgendaText() {
         const active = state.sessionBag.filter((b) => !b.discussed);
         if (!active.length) return '';
-        const lines = ['Повестка к сессии (из «Точки опоры»):'];
+        const lines = ['Повестка к сессии (из "Точки опоры"):'];
         active.forEach((b, i) => lines.push(`${i + 1}. [${b.tag}] ${b.text}`));
         return lines.join('\n');
       }
@@ -1775,12 +2099,26 @@
       function getStats7() {
         const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
         const recent = state.episodes.filter((e) => e.createdAt >= cutoff);
+        const withAfter = recent.filter((e) => typeof e.afterIntensity === 'number' && typeof e.intensity === 'number');
+        let avgBefore = null;
+        let avgAfter = null;
+        let avgDrop = null;
+        if (withAfter.length) {
+          avgBefore = withAfter.reduce((acc, e) => acc + e.intensity, 0) / withAfter.length;
+          avgAfter = withAfter.reduce((acc, e) => acc + e.afterIntensity, 0) / withAfter.length;
+          avgDrop = avgBefore - avgAfter;
+        }
         return {
           panic: recent.filter((e) => e.branch === 'panic').length,
           anger: recent.filter((e) => e.branch === 'anger').length,
           freeze: recent.filter((e) => e.branch === 'freeze').length,
           better: recent.filter((e) => e.outcome === 'better').length,
-          total: recent.length
+          hard: recent.filter((e) => e.outcome === 'hard').length,
+          heavy: recent.filter((e) => (e.intensity || 0) >= 8).length,
+          total: recent.length,
+          avgBefore: avgBefore,
+          avgAfter: avgAfter,
+          avgDrop: avgDrop
         };
       }
 
@@ -1790,23 +2128,43 @@
         document.getElementById('stAnger7').textContent = String(s.anger);
         document.getElementById('stFreeze7').textContent = String(s.freeze);
         document.getElementById('stBetter7').textContent = String(s.better);
+
+        const deltaEl = document.getElementById('stDeltaBanner');
+        if (s.avgBefore !== null && s.avgAfter !== null) {
+          const dropSign = s.avgDrop > 0 ? `(-${s.avgDrop.toFixed(1)} балла)` : '';
+          deltaEl.textContent = `Динамика "было - стало": в среднем ${s.avgBefore.toFixed(1)}/10 -> ${s.avgAfter.toFixed(1)}/10 ${dropSign}`.trim();
+          deltaEl.style.display = 'block';
+        } else {
+          deltaEl.style.display = 'none';
+        }
+
         document.getElementById('stSummaryHint').textContent = s.total
           ? `За последние 7 дней отмечено эпизодов: ${s.total}.`
-          : 'После практики нажмите «Стало легче» или «Всё ещё тяжело» — сводка за неделю соберётся здесь автоматически.';
+          : 'После практики нажмите "Стало легче" или "Всё ещё тяжело" - сводка за неделю соберётся здесь автоматически.';
+
+        const showCare = (s.heavy >= 4 || s.hard >= 3);
+        document.getElementById('careSupportCard').style.display = showCare ? 'block' : 'none';
       }
 
       function buildStatsText() {
         const s = getStats7();
-        return [
-          'Сводка за 7 дней («Точка опоры»):',
-          `• Паника / тревога: ${s.panic}`,
-          `• Злость / импульс: ${s.anger}`,
-          `• Ступор / оцепенение: ${s.freeze}`,
-          `• Отмечено «Стало легче»: ${s.better}`
-        ].join('\n');
+        const lines = [
+          'Сводка за 7 дней ("Точка опоры"):',
+          `- Паника / тревога: ${s.panic}`,
+          `- Злость / импульс: ${s.anger}`,
+          `- Ступор / оцепенение: ${s.freeze}`,
+          `- Отмечено "Стало легче": ${s.better}`
+        ];
+        if (s.avgBefore !== null && s.avgAfter !== null) {
+          lines.push(`- Среднее снижение напряжения: с ${s.avgBefore.toFixed(1)} до ${s.avgAfter.toFixed(1)} из 10`);
+        }
+        const topId = getTopHelpfulToolId();
+        if (topId && TOOL_META[topId]) {
+          lines.push(`- Чаще всего помогало: ${TOOL_META[topId].label}`);
+        }
+        return lines.join('\n');
       }
 
-      // PWA Service Worker
       function initPWA() {
         const badge = document.getElementById('pwaStatusBadge');
         const pill = document.getElementById('offlinePill');
@@ -1828,13 +2186,25 @@
         });
       }
 
-      // Bind all events
       function bindEvents() {
         document.querySelectorAll('.nav-btn').forEach((b) => {
           b.addEventListener('click', () => switchTab(b.dataset.tab));
         });
         document.querySelectorAll('.subtab').forEach((b) => {
           b.addEventListener('click', () => switchSubtab(b.dataset.sub));
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          applySoundUI();
+          if (state.soundEnabled) {
+            ensureAudioCtx();
+            playChime('tick');
+            showToast('Звук таймеров включён');
+          } else {
+            showToast('Звук таймеров выключен');
+          }
         });
 
         document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -1845,6 +2215,14 @@
         });
 
         document.getElementById('intensitySlider').addEventListener('input', updateIntensityUI);
+        document.getElementById('afterIntensitySlider').addEventListener('input', updateBeforeAfterUI);
+
+        document.getElementById('openFavoriteToolBtn').addEventListener('click', () => {
+          const topId = document.getElementById('favoriteToolCard').dataset.toolId;
+          if (topId && TOOL_META[topId]) {
+            openBranch(TOOL_META[topId].branch, TOOL_META[topId].cardId);
+          }
+        });
 
         document.querySelectorAll('[data-open-branch]').forEach((btn) => {
           btn.addEventListener('click', () => openBranch(btn.dataset.openBranch));
@@ -1859,43 +2237,60 @@
           }, 120);
         });
 
+        document.querySelectorAll('.help-btn[data-helpful]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.helpful;
+            if (sessionMarkedTools.has(id)) {
+              showToast('Уже отмечено в этой практике');
+              return;
+            }
+            markToolHelpful(id, true);
+          });
+        });
+
         // Panic actions
         document.getElementById('coldTimerBtn').addEventListener('click', toggleColdTimer);
         document.getElementById('toggleBreathBtn').addEventListener('click', toggleBreath);
         document.getElementById('waveTimerBtn').addEventListener('click', toggleWaveTimer);
         document.querySelectorAll('#ground321List .check-step').forEach((el) => {
-          el.addEventListener('click', () => { el.classList.toggle('done'); haptic('light'); });
+          el.addEventListener('click', () => {
+            el.classList.toggle('done');
+            lastUsedTool = 'panic_ground';
+            haptic('light');
+          });
         });
         document.getElementById('resetGround321Btn').addEventListener('click', () => {
           document.querySelectorAll('#ground321List .check-step').forEach((el) => el.classList.remove('done'));
         });
 
         // Anger actions
-        document.getElementById('stop60Chip').addEventListener('click', () => {
-          stopDuration = 60;
-          document.getElementById('stop60Chip').classList.add('active');
-          document.getElementById('stop90Chip').classList.remove('active');
-          if (timers.stop) { clearInterval(timers.stop); timers.stop = null; }
-          resetStopTimerUI();
+        document.getElementById('pause60Chip').addEventListener('click', () => {
+          pauseDuration = 60;
+          document.getElementById('pause60Chip').classList.add('active');
+          document.getElementById('pause90Chip').classList.remove('active');
+          if (timers.pause) { clearInterval(timers.pause); timers.pause = null; }
+          resetPauseTimerUI();
         });
-        document.getElementById('stop90Chip').addEventListener('click', () => {
-          stopDuration = 90;
-          document.getElementById('stop90Chip').classList.add('active');
-          document.getElementById('stop60Chip').classList.remove('active');
-          if (timers.stop) { clearInterval(timers.stop); timers.stop = null; }
-          resetStopTimerUI();
+        document.getElementById('pause90Chip').addEventListener('click', () => {
+          pauseDuration = 90;
+          document.getElementById('pause90Chip').classList.add('active');
+          document.getElementById('pause60Chip').classList.remove('active');
+          if (timers.pause) { clearInterval(timers.pause); timers.pause = null; }
+          resetPauseTimerUI();
         });
-        document.getElementById('stopTimerBtn').addEventListener('click', toggleStopTimer);
-        document.getElementById('pmrToggleBtn').addEventListener('click', togglePmr);
+        document.getElementById('pauseTimerBtn').addEventListener('click', togglePauseTimer);
+        document.getElementById('muscleToggleBtn').addEventListener('click', toggleMuscle);
 
         document.getElementById('burnBtn').addEventListener('click', () => {
           const ta = document.getElementById('burnTextarea');
           if (!ta.value.trim()) { showToast('Поле уже чистое.'); return; }
+          lastUsedTool = 'anger_burn';
           ta.classList.add('burn-flash');
           setTimeout(() => {
             ta.value = '';
             ta.classList.remove('burn-flash');
             haptic('medium');
+            playChime('relax');
             showToast('Текст сожжён без следа.');
           }, 320);
         });
@@ -1904,7 +2299,7 @@
           if (!inp.value.trim()) { showToast('Напишите короткую заметку про границу.'); return; }
           addBagItem(`Злость / граница: ${inp.value.trim()}`, 'Триггер');
           inp.value = '';
-          showToast('Сохранено в «Копилку к сессии»');
+          showToast('Сохранено в "Копилку к сессии"');
         });
 
         // Freeze actions
@@ -1925,30 +2320,47 @@
         });
         document.getElementById('microTimerBtn').addEventListener('click', toggleMicroTimer);
 
-        // Common check-in
+        // Common check-in ("Было - стало")
         document.getElementById('feltBetterBtn').addEventListener('click', () => {
-          const intensity = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
+          const before = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
+          const defaultAfter = Math.max(1, before - 2);
+          document.getElementById('afterIntensitySlider').value = String(defaultAfter);
+
+          const epId = 'ep_' + Date.now();
+          currentEpisodeId = epId;
           state.episodes.unshift({
-            id: 'ep_' + Date.now(),
+            id: epId,
             branch: currentBranch || 'panic',
-            intensity: intensity,
+            intensity: before,
+            afterIntensity: defaultAfter,
             outcome: 'better',
+            tool: lastUsedTool || '',
             createdAt: Date.now()
           });
-          saveState();
+          if (lastUsedTool && !sessionMarkedTools.has(lastUsedTool)) {
+            markToolHelpful(lastUsedTool, false);
+          } else {
+            saveState();
+          }
+
+          updateBeforeAfterUI();
           reachGoal('tochka_felt_better');
           haptic('medium');
+          playChime('done');
           document.getElementById('betterPanel').style.display = 'block';
           document.getElementById('hardPanel').style.display = 'none';
         });
 
         document.getElementById('stillHardBtn').addEventListener('click', () => {
-          const intensity = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
+          const before = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
+          currentEpisodeId = 'ep_' + Date.now();
           state.episodes.unshift({
-            id: 'ep_' + Date.now(),
+            id: currentEpisodeId,
             branch: currentBranch || 'panic',
-            intensity: intensity,
+            intensity: before,
+            afterIntensity: null,
             outcome: 'hard',
+            tool: lastUsedTool || '',
             createdAt: Date.now()
           });
           saveState();
@@ -1961,10 +2373,14 @@
           const inp = document.getElementById('checkinTriggerInput');
           const txt = inp.value.trim();
           const label = STATE_LABELS[currentBranch] || 'Эпизод';
-          const note = txt ? `${label}: ${txt}` : `${label} (интенсивность ${document.getElementById('intensitySlider').value}/10)`;
+          const before = parseInt(document.getElementById('intensitySlider').value, 10) || 5;
+          const after = parseInt(document.getElementById('afterIntensitySlider').value, 10) || before;
+          const note = txt
+            ? `${label} (${before}/10 -> ${after}/10): ${txt}`
+            : `${label}: было ${before}/10 - стало ${after}/10`;
           addBagItem(note, 'Триггер');
           inp.value = '';
-          showToast('Триггер добавлен в «Копилку к сессии»');
+          showToast('Добавлено в "Копилку к сессии"');
         });
 
         // Bag tab actions
@@ -2013,13 +2429,19 @@
           setTimeout(() => openExternal(CONTACT_URL), 550);
         });
 
-        // Stats copy/send
+        // Stats copy/send + care card contact
         document.getElementById('copyStatsBtn').addEventListener('click', async () => {
           await copyText(buildStatsText());
           showToast('Сводка за 7 дней скопирована');
         });
         document.getElementById('sendStatsBtn').addEventListener('click', async () => {
           await copyText(buildStatsText());
+          showToast(CONTACT_HINT);
+          setTimeout(() => openExternal(CONTACT_URL), 550);
+        });
+        document.getElementById('careContactBtn').addEventListener('click', async () => {
+          await copyText('Здравствуйте, Денис! Неделя выдалась тяжёлой, пишу из "Точки опоры" - хочу узнать про консультацию.');
+          reachGoal('tochka_care_booking_click');
           showToast(CONTACT_HINT);
           setTimeout(() => openExternal(CONTACT_URL), 550);
         });
@@ -2036,7 +2458,7 @@
         });
 
         document.getElementById('bookDenisBtn').addEventListener('click', async () => {
-          await copyText('Здравствуйте, Денис! Пишу из «Точки опоры», хочу узнать про консультацию.');
+          await copyText('Здравствуйте, Денис! Пишу из "Точки опоры", хочу узнать про консультацию.');
           reachGoal('tochka_booking_click');
           showToast(CONTACT_HINT);
           setTimeout(() => openExternal(CONTACT_URL), 550);
@@ -2044,7 +2466,7 @@
 
         document.getElementById('shareAppBtn').addEventListener('click', async () => {
           const url = window.location.href;
-          const shareMsg = `Бесплатная дневная DBT-выручалка «Точка опоры» от психолога Дениса Дерябкина — помощь за 1–3 минуты при панике, злости и ступоре: ${url}`;
+          const shareMsg = `Бесплатная карманная помощь днём "Точка опоры" от психолога Дениса Дерябкина - поддержка за 1-3 минуты при панике, злости и ступоре: ${url}`;
           try {
             if (PLATFORM === 'vk' && window.vkBridge) {
               await window.vkBridge.send('VKWebAppShare', { link: url });
@@ -2110,8 +2532,11 @@
           reader.onload = () => {
             try {
               state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(reader.result));
+              if (!state.helpfulTools || typeof state.helpfulTools !== 'object') state.helpfulTools = {};
               saveState();
               applyTheme();
+              applySoundUI();
+              renderFavoriteCard();
               renderBag();
               renderStats7();
               showToast('Данные восстановлены!');
@@ -2123,11 +2548,13 @@
           e.target.value = '';
         });
         document.getElementById('wipeAllBtn').addEventListener('click', () => {
-          if (!confirm('Полностью удалить все записи «Копилки к сессии», историю эпизодов и PIN-код с этого устройства?')) return;
+          if (!confirm('Полностью удалить все записи "Копилки к сессии", историю эпизодов, любимые техники и PIN-код с этого устройства?')) return;
           localStorage.removeItem(STORAGE_KEY);
           state = JSON.parse(JSON.stringify(DEFAULT_STATE));
           saveState();
           applyTheme();
+          applySoundUI();
+          renderFavoriteCard();
           renderBag();
           renderStats7();
           document.getElementById('pinStateLabel').textContent = 'Выключен';
@@ -2138,7 +2565,9 @@
       // Boot
       initPlatform();
       applyTheme();
+      applySoundUI();
       updateIntensityUI();
+      renderFavoriteCard();
       renderFreezeAnchor(false);
       updateBagBadges();
       setupAudioGuide('panic');

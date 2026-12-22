@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tochka-opory-pwa-v2';
+const CACHE_NAME = 'tochka-opory-pwa-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,11 +6,6 @@ const CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
-];
-const OPTIONAL_AUDIO = [
-  './panic_anchor.mp3',
-  './anger_stop.mp3',
-  './freeze_step.mp3'
 ];
 
 self.addEventListener('install', (event) => {
@@ -20,14 +15,6 @@ self.addEventListener('install', (event) => {
       CORE_ASSETS.map(async (url) => {
         try {
           const resp = await fetch(url, { cache: 'no-cache' });
-          if (resp && resp.status === 200) await cache.put(url, resp);
-        } catch (e) {}
-      })
-    );
-    await Promise.allSettled(
-      OPTIONAL_AUDIO.map(async (url) => {
-        try {
-          const resp = await fetch(url);
           if (resp && resp.status === 200) await cache.put(url, resp);
         } catch (e) {}
       })
@@ -67,7 +54,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Audio & icons: Cache-First
+  // Audio & icons: Cache-First on demand
   if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.png')) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

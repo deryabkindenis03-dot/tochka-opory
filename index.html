@@ -452,11 +452,40 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 6px 4px;
+      padding: 6px 6px 4px;
     }
+    .breath-orbit {
+      position: relative;
+      width: 162px;
+      height: 162px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 10px;
+    }
+    .breath-ring {
+      position: absolute;
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      border: 1.5px solid var(--panic);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+      transition: transform 2.6s ease-out, opacity 0.8s ease;
+    }
+    .breath-orbit.inhale .breath-ring.r1 { transform: scale(1.34); opacity: 0.32; }
+    .breath-orbit.inhale .breath-ring.r2 { transform: scale(1.52); opacity: 0.16; transition-delay: 0.25s; }
+    .breath-orbit.topup .breath-ring.r1 { transform: scale(1.46); opacity: 0.5; transition: transform 0.85s ease-out, opacity 0.3s ease; }
+    .breath-orbit.topup .breath-ring.r2 { transform: scale(1.68); opacity: 0.28; transition: transform 0.9s ease-out, opacity 0.3s ease; }
+    .breath-orbit.exhale .breath-ring.r1 { transform: scale(0.88); opacity: 0.08; transition: transform 5.5s ease-in-out, opacity 3.2s ease; }
+    .breath-orbit.exhale .breath-ring.r2 { transform: scale(0.92); opacity: 0; transition: transform 5.5s ease-in-out, opacity 2.2s ease; }
+
     .breath-circle {
-      width: 118px;
-      height: 118px;
+      position: relative;
+      z-index: 2;
+      width: 114px;
+      height: 114px;
       border-radius: 50%;
       background: var(--panic-bg);
       border: 2.5px solid var(--panic);
@@ -465,12 +494,267 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 2.5s ease-in-out, box-shadow 0.4s ease;
-      margin: 8px 0 12px;
+      transition: transform 2.8s ease-in-out, box-shadow 0.45s ease;
     }
-    .breath-circle.inhale { transform: scale(1.18); }
-    .breath-circle.topup { transform: scale(1.27); box-shadow: 0 0 22px rgba(31, 111, 120, 0.3); }
-    .breath-circle.exhale { transform: scale(0.86); }
+    .breath-circle.inhale { transform: scale(1.15); box-shadow: 0 0 16px rgba(31, 111, 120, 0.22); }
+    .breath-circle.topup { transform: scale(1.25); box-shadow: 0 0 26px rgba(31, 111, 120, 0.42); transition: transform 0.85s ease-out, box-shadow 0.3s ease; }
+    .breath-circle.exhale { transform: scale(0.84); box-shadow: none; transition: transform 5.6s ease-in-out, box-shadow 1.2s ease; }
+
+    /* 3-2-1 Stone Cairn */
+    .cairn-box {
+      position: relative;
+      width: 100%;
+      height: 132px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #21423a 0%, #2f5c50 72%, #3a4f46 100%);
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(228, 186, 103, 0.22);
+    }
+    .cairn-svg { width: 220px; height: 128px; display: block; }
+    .cairn-stone {
+      opacity: 0.16;
+      transform: translateY(-18px) scale(0.94);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.4s ease;
+    }
+    .cairn-stone.placed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .cairn-sun, .cairn-arch {
+      opacity: 0;
+      transform: scale(0.75);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    .cairn-box.complete .cairn-sun { opacity: 1; transform: scale(1); }
+    .cairn-box.complete .cairn-arch { opacity: 0.88; transform: scale(1); }
+    .cairn-caption {
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      right: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(246, 238, 214, 0.88);
+      pointer-events: none;
+    }
+
+    /* 90s Calming Wave Canvas */
+    .wave-box {
+      position: relative;
+      width: 100%;
+      height: 92px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--panic-bg) 0%, rgba(31, 111, 120, 0.18) 100%);
+      border: 1px solid var(--panic-border);
+      margin-bottom: 10px;
+    }
+    .wave-canvas { width: 100%; height: 100%; display: block; }
+    .wave-caption {
+      position: absolute;
+      top: 7px;
+      left: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--panic);
+      background: rgba(255, 255, 255, 0.72);
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    body.dark-theme .wave-caption {
+      background: rgba(18, 26, 24, 0.72);
+    }
+
+    /* Cooling 60/90s Pause Timer */
+    .pause-cool-box {
+      border-radius: 13px;
+      padding: 10px 12px 12px;
+      margin: 6px 0 10px;
+      background: var(--anger-bg);
+      border: 1px solid var(--anger-border);
+      transition: background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
+      text-align: center;
+    }
+    .pause-cool-box.cooling-pulse {
+      animation: heatPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes heatPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180, 75, 58, 0.24); }
+      50% { box-shadow: 0 0 18px 2px rgba(180, 75, 58, 0.26); }
+    }
+    .cool-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.09);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    body.dark-theme .cool-track { background: rgba(255, 255, 255, 0.12); }
+    .cool-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--anger);
+      transition: width 0.35s linear, background-color 0.45s ease;
+    }
+    .cool-state-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    /* Tactile Hold-to-Tense Muscle Release */
+    .hold-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 10px 10px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .hold-stage.tense { background: var(--anger-bg); border-color: var(--anger-border); }
+    .hold-stage.relax { background: var(--success-bg); border-color: rgba(42, 127, 91, 0.38); }
+    .muscle-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hold-pad-wrap {
+      position: relative;
+      z-index: 2;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 8px;
+    }
+    .hold-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 124px;
+      height: 124px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .hold-pad-btn {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: none;
+      background: var(--anger);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-shadow: 0 5px 16px rgba(180, 75, 58, 0.3);
+      transition: transform 0.14s ease, background 0.3s ease, box-shadow 0.2s ease;
+    }
+    .hold-pad-btn.holding {
+      transform: scale(0.90);
+      background: #c93b27;
+      box-shadow: 0 0 24px rgba(217, 68, 36, 0.55);
+      animation: tenseShake 0.12s linear infinite;
+    }
+    .hold-pad-btn.relaxing {
+      transform: scale(1.06);
+      background: var(--success);
+      box-shadow: 0 0 20px rgba(42, 127, 91, 0.35);
+    }
+    @keyframes tenseShake {
+      0% { transform: scale(0.90) translate(-1px, 0); }
+      50% { transform: scale(0.89) translate(1px, 0.5px); }
+      100% { transform: scale(0.90) translate(0, -0.5px); }
+    }
+
+    /* Warm Dawn 2-Minute Micro-Step */
+    .dawn-box {
+      position: relative;
+      width: 100%;
+      height: 108px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #2b3852 0%, #44587b 65%, #5a6c85 100%);
+      border: 1px solid var(--freeze-border);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: border-color 0.5s ease;
+    }
+    .dawn-glow-layer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #275347 0%, #6e8d77 45%, #e8be6c 85%, #f7dfa4 100%);
+      opacity: 0;
+      transition: opacity 0.6s linear;
+      pointer-events: none;
+    }
+    .dawn-svg {
+      position: relative;
+      z-index: 2;
+      width: 240px;
+      height: 104px;
+      display: block;
+    }
+    .dawn-caption {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 250, 236, 0.92);
+      pointer-events: none;
+    }
+    .dawn-spark {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .dawn-box.complete .dawn-spark {
+      animation: dawnBurst 1.1s ease-out forwards;
+    }
+    @keyframes dawnBurst {
+      0% { opacity: 0; transform: scale(0.4); }
+      35% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0.85; transform: scale(1); }
+    }
 
     .check-step {
       display: flex;
@@ -905,11 +1189,15 @@
               <span class="small muted" id="breathCycleLabel">Цикл 0 / 5</span>
             </div>
             <div class="breath-stage">
-              <div class="breath-circle" id="breathCircle">
-                <div id="breathPhase" style="font-weight:800;font-size:13.5px;">Готовы</div>
-                <div id="breathCount" style="font-size:21px;font-weight:800;color:var(--panic);">-</div>
+              <div class="breath-orbit" id="breathOrbit">
+                <div class="breath-ring r1"></div>
+                <div class="breath-ring r2"></div>
+                <div class="breath-circle" id="breathCircle">
+                  <div id="breathPhase" style="font-weight:800;font-size:13px;">Готовы</div>
+                  <div id="breathCount" style="font-size:21px;font-weight:800;color:var(--panic);">-</div>
+                </div>
               </div>
-              <div class="muted small" style="text-align:center;margin-bottom:10px;">Вдох носом (3 сек) - короткий вдох сверху (1 сек) - длинный выдох ртом (6 сек).</div>
+              <div class="muted small" style="text-align:center;margin-bottom:10px;">Вдох носом (3 сек) - короткий довдох (1 сек) - длинный выдох (6 сек). Можно закрыть глаза: телефон подаст два мягких импульса на вдох и тишину на выдох.</div>
               <button type="button" class="btn btn-panic btn-sm" id="toggleBreathBtn">Начать дыхание</button>
             </div>
             <div class="card-foot">
@@ -921,6 +1209,42 @@
             <div class="card-title">
               <span>🌿 3. Быстрое заземление "3-2-1"</span>
               <button type="button" class="btn btn-sm btn-secondary" id="resetGround321Btn">Сброс</button>
+            </div>
+            <div class="cairn-box" id="cairnBox">
+              <svg class="cairn-svg" viewBox="0 0 220 128" aria-hidden="true">
+                <defs>
+                  <radialGradient id="cairnSunGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff8d6" />
+                    <stop offset="55%" stop-color="#f2c96d" />
+                    <stop offset="100%" stop-color="rgba(242,201,109,0)" />
+                  </radialGradient>
+                  <linearGradient id="stGrad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9aa198" />
+                    <stop offset="100%" stop-color="#58615b" />
+                  </linearGradient>
+                  <linearGradient id="stGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c9bfb0" />
+                    <stop offset="100%" stop-color="#877d6e" />
+                  </linearGradient>
+                  <linearGradient id="stGrad3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e8e0d0" />
+                    <stop offset="100%" stop-color="#b4a997" />
+                  </linearGradient>
+                </defs>
+                <g class="cairn-arch" id="cairnArch">
+                  <path d="M 42 106 A 68 68 0 0 1 178 106" fill="none" stroke="#e4ba67" stroke-width="1.4" stroke-opacity="0.7" />
+                  <path d="M 52 106 A 58 58 0 0 1 168 106" fill="none" stroke="#f5dc9b" stroke-width="1" stroke-opacity="0.48" />
+                </g>
+                <g class="cairn-sun" id="cairnSun">
+                  <circle cx="110" cy="27" r="20" fill="url(#cairnSunGrad)" />
+                  <circle cx="110" cy="27" r="7.5" fill="#fff6cf" />
+                </g>
+                <path d="M 14 107 Q 110 101 206 107 L 206 128 L 14 128 Z" fill="#465952" opacity="0.75" />
+                <ellipse id="cairnStone1" class="cairn-stone" cx="110" cy="94" rx="46" ry="13.5" fill="url(#stGrad1)" />
+                <ellipse id="cairnStone2" class="cairn-stone" cx="110" cy="72" rx="33" ry="11.5" fill="url(#stGrad2)" />
+                <ellipse id="cairnStone3" class="cairn-stone" cx="110" cy="52" rx="20" ry="9" fill="url(#stGrad3)" />
+              </svg>
+              <div class="cairn-caption" id="cairnCaption">Отмечайте шаги ниже - пирамидка опоры соберётся по камушку</div>
             </div>
             <div id="ground321List">
               <div class="check-step"><span class="check-num">3</span><span>Найдите глазами <b>3 предмета</b> вокруг и отметьте их цвет</span></div>
@@ -934,11 +1258,15 @@
 
           <div class="card" id="card_panic_wave">
             <div class="card-title">
-              <span>⏱ 90 секунд - переждать волну</span>
+              <span>🌊 90 секунд - переждать волну</span>
               <span class="tag-pill" id="waveTimerLabel">01:30</span>
             </div>
-            <div class="muted small" style="margin-bottom:9px;">Пик химической реакции тревоги длится около полутора минут. Можно просто опереться стопами в пол и спокойно переждать волну.</div>
-            <button type="button" class="btn btn-secondary btn-sm" id="waveTimerBtn" style="width:100%;">Переждать 90 секунд</button>
+            <div class="muted small" style="margin-bottom:9px;">Пик тревоги длится около полутора минут. Запустите волну и просто наблюдайте, как она постепенно утихает.</div>
+            <div class="wave-box">
+              <canvas id="waveCanvas" class="wave-canvas" aria-hidden="true"></canvas>
+              <div class="wave-caption" id="waveCaption">Готова к запуску</div>
+            </div>
+            <button type="button" class="btn btn-panic btn-sm" id="waveTimerBtn" style="width:100%;">Переждать 90 секунд</button>
             <div class="card-foot">
               <button type="button" class="help-btn" data-helpful="panic_wave">☆ Мне это помогает</button>
             </div>
@@ -981,8 +1309,12 @@
                 <button type="button" class="chip" id="pause90Chip" style="padding:3px 9px;">90 сек</button>
               </div>
             </div>
-            <div class="small" style="font-weight:700;color:var(--anger);margin-bottom:4px;">Не отправляйте это сообщение и не принимайте решений сгоряча прямо сейчас.</div>
-            <div class="timer-display" id="pauseTimerDisplay" style="color:var(--anger);">01:00</div>
+            <div class="small" style="font-weight:700;color:var(--anger);margin-bottom:6px;">Не отправляйте это сообщение и не принимайте решений сгоряча прямо сейчас.</div>
+            <div class="pause-cool-box" id="pauseCoolBox">
+              <div class="timer-display" id="pauseTimerDisplay" style="color:var(--anger);margin:0;">01:00</div>
+              <div class="cool-track"><div class="cool-fill" id="pauseCoolFill"></div></div>
+              <div class="cool-state-label" id="pauseCoolLabel">Таймер остынет вместе с накалом</div>
+            </div>
             <button type="button" class="btn btn-anger btn-sm" id="pauseTimerBtn" style="width:100%;margin-bottom:8px;">Запустить паузу</button>
             <div class="pause-steps">
               <div class="pause-box"><b>1. Остановитесь</b>Уберите руки от клавиатуры и телефона.</div>
@@ -1000,11 +1332,22 @@
               <span>💪 2. Сбросить напряжение через мышцы</span>
               <span class="small muted" id="muscleCycleLabel">Цикл 0 / 3</span>
             </div>
-            <div class="muscle-stage" id="muscleStage">
-              <div id="muscleInstruction" style="font-weight:700;font-size:14.5px;margin-bottom:4px;">3 цикла: 5 сек сильного сжатия - 10 сек резкого сброса</div>
-              <div id="muscleCountdown" style="font-size:24px;font-weight:800;color:var(--anger);">-</div>
+            <div class="hold-stage" id="muscleStage">
+              <canvas class="muscle-fx-canvas" id="muscleFxCanvas" aria-hidden="true"></canvas>
+              <div id="muscleInstruction" style="position:relative;z-index:2;font-weight:700;font-size:13.5px;text-align:center;margin-bottom:4px;">Зажмите круг пальцем на 5 секунд, одновременно сжимая кулаки и плечи</div>
+              <div class="hold-pad-wrap">
+                <svg class="hold-ring-svg" viewBox="0 0 124 124" aria-hidden="true">
+                  <circle cx="62" cy="62" r="56" fill="none" stroke="rgba(180,75,58,0.18)" stroke-width="5" />
+                  <circle id="muscleRingProgress" cx="62" cy="62" r="56" fill="none" stroke="var(--anger)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" />
+                </svg>
+                <button type="button" class="hold-pad-btn" id="muscleHoldBtn">
+                  <span id="muscleHoldMain">ЗАЖМИ<br/>И ДЕРЖИ</span>
+                  <span id="muscleCountdown" style="font-size:16px;margin-top:3px;opacity:0.95;">5 сек</span>
+                </button>
+              </div>
+              <div class="small muted" id="muscleSubHint" style="position:relative;z-index:2;text-align:center;">3 цикла: 5 сек сжатия - 10 сек резкого сброса</div>
             </div>
-            <button type="button" class="btn btn-anger btn-sm" id="muscleToggleBtn" style="width:100%;">Начать мышечный сброс</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="muscleToggleBtn" style="width:100%;">Или запустить авто-таймер без удержания</button>
             <div class="card-foot">
               <button type="button" class="help-btn" data-helpful="anger_muscle">☆ Мне это помогает</button>
             </div>
@@ -1088,6 +1431,36 @@
               <span class="tag-pill" id="microTimerLabel">02:00</span>
             </div>
             <div class="muted small" style="margin-bottom:8px;">Не нужно решать всю задачу целиком. Выберите крошечное дело на 2 минуты - <b>после сигнала можно официально остановиться</b>.</div>
+            <div class="dawn-box" id="dawnBox">
+              <div class="dawn-glow-layer" id="dawnGlowLayer"></div>
+              <div class="dawn-caption">
+                <span id="dawnStatusText">Готовы к маленькому шагу</span>
+                <span id="dawnPercentText">0%</span>
+              </div>
+              <svg class="dawn-svg" viewBox="0 0 240 104" aria-hidden="true">
+                <defs>
+                  <radialGradient id="dawnSunGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffbe0" />
+                    <stop offset="55%" stop-color="#f7cf72" />
+                    <stop offset="100%" stop-color="rgba(247,207,114,0)" />
+                  </radialGradient>
+                </defs>
+                <path d="M 36 92 A 84 84 0 0 1 204 92" fill="none" stroke="rgba(255,244,214,0.22)" stroke-width="3" stroke-linecap="round" />
+                <path id="dawnArchProgress" d="M 36 92 A 84 84 0 0 1 204 92" fill="none" stroke="#f7d584" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+                <g id="dawnSunGroup" style="transform: translateY(28px); transition: transform 0.6s linear;">
+                  <circle cx="120" cy="68" r="24" fill="url(#dawnSunGrad)" />
+                  <circle cx="120" cy="68" r="10" fill="#fff7d6" />
+                </g>
+                <g class="dawn-spark">
+                  <line x1="120" y1="18" x2="120" y2="8" stroke="#fff2be" stroke-width="2" stroke-linecap="round" />
+                  <line x1="92" y1="28" x2="84" y2="20" stroke="#fff2be" stroke-width="2" stroke-linecap="round" />
+                  <line x1="148" y1="28" x2="156" y2="20" stroke="#fff2be" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="72" cy="44" r="2.2" fill="#ffeaa3" />
+                  <circle cx="168" cy="44" r="2.2" fill="#ffeaa3" />
+                </g>
+                <path d="M 0 92 Q 120 84 240 92 L 240 104 L 0 104 Z" fill="rgba(24, 42, 38, 0.58)" />
+              </svg>
+            </div>
             <div class="chips" id="microStepChips">
               <button type="button" class="chip" data-step="Просто открыть нужный файл или документ">Открыть 1 файл</button>
               <button type="button" class="chip" data-step="Пойти умыться тёплой или прохладной водой">Умыться</button>
@@ -1361,6 +1734,11 @@
       };
       let burnAnimFrame = null;
       let isBurning = false;
+      let waveAnimFrame = null;
+      let waveSurfNodes = null;
+      let muscleHoldRaf = null;
+      let muscleFxRaf = null;
+      let muscleHoldState = { holding: false, active: false, cycle: 0, phase: 'idle', startTs: 0, lastSec: 0 };
 
       // Soft Web Audio chimes (offline, zero weight)
       function ensureAudioCtx() {
@@ -1986,6 +2364,8 @@
 
       function stopAllActivities() {
         cancelBurnAnimation();
+        stopWaveAnimation();
+        stopMuscleHoldAndFx();
         Object.keys(timers).forEach((k) => {
           if (timers[k]) { clearInterval(timers[k]); timers[k] = null; }
         });
@@ -2055,6 +2435,11 @@
 
         haptic('medium');
         reachGoal('tochka_' + branch);
+
+        if (branch === 'panic') {
+          updateCairnUI(false);
+          setTimeout(() => drawWaveFrame(0, 0), 40);
+        }
 
         if (focusCardId) {
           setTimeout(() => {
@@ -2208,9 +2593,12 @@
         }, 1000);
       }
 
+      // === 1. EYES-CLOSED DOUBLE INHALE BREATHING ===
       function resetBreathUI() {
         const c = document.getElementById('breathCircle');
-        c.className = 'breath-circle';
+        const o = document.getElementById('breathOrbit');
+        if (c) c.className = 'breath-circle';
+        if (o) o.className = 'breath-orbit';
         document.getElementById('breathPhase').textContent = 'Готовы';
         document.getElementById('breathCount').textContent = '-';
         document.getElementById('breathCycleLabel').textContent = 'Цикл 0 / 5';
@@ -2224,9 +2612,9 @@
         }
         lastUsedTool = 'panic_breath';
         const phases = [
-          { name: 'Вдох носом', sec: 3, cls: 'inhale', sound: 'tick' },
-          { name: 'Короткий довдох', sec: 1, cls: 'topup', sound: null },
-          { name: 'Длинный выдох', sec: 6, cls: 'exhale', sound: 'relax' }
+          { name: 'Вдох носом', sec: 3, cls: 'inhale', sound: 'tick', vib: 'light' },
+          { name: 'Короткий довдох', sec: 1, cls: 'topup', sound: 'tick', vib: 'medium' },
+          { name: 'Длинный выдох', sec: 6, cls: 'exhale', sound: 'relax', vib: null }
         ];
         let pIdx = 0;
         let left = phases[0].sec;
@@ -2236,6 +2624,7 @@
         const render = () => {
           const ph = phases[pIdx];
           document.getElementById('breathCircle').className = 'breath-circle ' + ph.cls;
+          document.getElementById('breathOrbit').className = 'breath-orbit ' + ph.cls;
           document.getElementById('breathPhase').textContent = ph.name;
           document.getElementById('breathCount').textContent = String(left);
           document.getElementById('breathCycleLabel').textContent = `Цикл ${cycle} / 5`;
@@ -2254,6 +2643,7 @@
               if (cycle > 5) {
                 clearInterval(timers.breath); timers.breath = null;
                 document.getElementById('breathCircle').className = 'breath-circle';
+                document.getElementById('breathOrbit').className = 'breath-orbit';
                 document.getElementById('breathPhase').textContent = 'Готово';
                 document.getElementById('breathCount').textContent = '✓';
                 document.getElementById('toggleBreathBtn').textContent = 'Ещё 5 циклов';
@@ -2264,17 +2654,181 @@
               }
             }
             left = phases[pIdx].sec;
-            haptic('light');
+            if (phases[pIdx].vib) haptic(phases[pIdx].vib);
             if (phases[pIdx].sound) playChime(phases[pIdx].sound);
           }
           render();
         }, 1000);
       }
 
+      // === 2. 3-2-1 STONE CAIRN BUILDER ===
+      function updateCairnUI(withFeedback) {
+        const doneCount = document.querySelectorAll('#ground321List .check-step.done').length;
+        const s1 = document.getElementById('cairnStone1');
+        const s2 = document.getElementById('cairnStone2');
+        const s3 = document.getElementById('cairnStone3');
+        const box = document.getElementById('cairnBox');
+        const cap = document.getElementById('cairnCaption');
+        if (!box) return;
+
+        const wasComplete = box.classList.contains('complete');
+        if (s1) s1.classList.toggle('placed', doneCount >= 1);
+        if (s2) s2.classList.toggle('placed', doneCount >= 2);
+        if (s3) s3.classList.toggle('placed', doneCount >= 3);
+        box.classList.toggle('complete', doneCount >= 3);
+
+        if (doneCount === 0) {
+          cap.textContent = 'Отмечайте шаги ниже - пирамидка опоры соберётся по камушку';
+        } else if (doneCount === 1) {
+          cap.textContent = '1 из 3 - основание на месте';
+        } else if (doneCount === 2) {
+          cap.textContent = '2 из 3 - равновесие возвращается';
+        } else {
+          cap.textContent = 'Точка опоры собрана - вы здесь и сейчас';
+          if (withFeedback && !wasComplete) {
+            haptic('medium');
+            playChime('done');
+            showToast('Пирамидка опоры собрана. Вы в реальности, здесь и сейчас.');
+          }
+        }
+      }
+
+      // === 3. 90-SECOND CALMING OCEAN WAVE + SOFT SURF AUDIO ===
+      function startWaveSurfAudio() {
+        stopWaveSurfAudio();
+        if (!state.soundEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const sampleRate = ctx.sampleRate;
+          const length = sampleRate * 4;
+          const buffer = ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.03 * w) / 1.03;
+            data[i] = last * 3.2;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, ctx.currentTime);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.09, ctx.currentTime + 1.2);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+          waveSurfNodes = { src: src, filter: filter, gain: gain };
+        } catch (e) {}
+      }
+
+      function updateWaveSurfAudio(progress, tSec) {
+        if (!waveSurfNodes) return;
+        if (!state.soundEnabled) {
+          stopWaveSurfAudio();
+          return;
+        }
+        try {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const calmFactor = Math.max(0.12, 1 - progress * 0.85);
+          const swell = 0.72 + 0.28 * Math.sin(tSec * (0.9 - progress * 0.45));
+          waveSurfNodes.gain.gain.setTargetAtTime(0.085 * calmFactor * swell, ctx.currentTime, 0.2);
+          waveSurfNodes.filter.frequency.setTargetAtTime(220 + 360 * calmFactor, ctx.currentTime, 0.25);
+        } catch (e) {}
+      }
+
+      function stopWaveSurfAudio() {
+        if (!waveSurfNodes) return;
+        try {
+          waveSurfNodes.src.stop();
+          waveSurfNodes.src.disconnect();
+        } catch (e) {}
+        waveSurfNodes = null;
+      }
+
+      function drawWaveFrame(progress, tSec) {
+        const canvas = document.getElementById('waveCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(220, Math.round(rect.width || 300));
+        const H = Math.max(70, Math.round(rect.height || 92));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        const isDark = document.body.classList.contains('dark-theme');
+        // Intensity drops from 1.0 -> 0.12 as wave subsides
+        const active = (progress > 0 || tSec > 0);
+        const energy = active ? Math.max(0.10, 1 - progress * 0.90) : 0.22;
+        const baseLevel = active ? (H * 0.46 + progress * H * 0.18) : (H * 0.58);
+
+        const layers = [
+          { amp: 19 * energy, freq: 0.020, speed: 1.5 + 1.4 * energy, shift: 0, yOff: -4, color: isDark ? 'rgba(94, 194, 204, 0.24)' : 'rgba(31, 111, 120, 0.22)' },
+          { amp: 14 * energy, freq: 0.026, speed: 1.1 + 1.1 * energy, shift: 2.1, yOff: 4, color: isDark ? 'rgba(94, 194, 204, 0.36)' : 'rgba(31, 111, 120, 0.34)' },
+          { amp: 9 * energy,  freq: 0.017, speed: 0.8 + 0.8 * energy, shift: 4.0, yOff: 12, color: isDark ? 'rgba(100, 209, 159, 0.44)' : 'rgba(42, 127, 91, 0.42)' }
+        ];
+
+        layers.forEach((L, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          for (let x = 0; x <= W; x += 4) {
+            const y = baseLevel + L.yOff
+              + Math.sin(x * L.freq + tSec * L.speed + L.shift) * L.amp
+              + Math.cos(x * L.freq * 0.55 - tSec * L.speed * 0.65) * (L.amp * 0.38);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fillStyle = L.color;
+          ctx.fill();
+
+          // Soft crest highlight on front wave
+          if (idx === 1) {
+            ctx.beginPath();
+            for (let x = 0; x <= W; x += 5) {
+              const y = baseLevel + L.yOff
+                + Math.sin(x * L.freq + tSec * L.speed + L.shift) * L.amp
+                + Math.cos(x * L.freq * 0.55 - tSec * L.speed * 0.65) * (L.amp * 0.38);
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = isDark ? `rgba(210, 248, 245, ${0.22 + 0.28 * energy})` : `rgba(255, 255, 255, ${0.35 + 0.35 * energy})`;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+        });
+      }
+
+      function stopWaveAnimation() {
+        if (waveAnimFrame) {
+          cancelAnimationFrame(waveAnimFrame);
+          waveAnimFrame = null;
+        }
+        stopWaveSurfAudio();
+      }
+
       function resetWaveTimerUI() {
+        stopWaveAnimation();
         document.getElementById('waveTimerLabel').textContent = '01:30';
         document.getElementById('waveTimerBtn').textContent = 'Переждать 90 секунд';
+        const cap = document.getElementById('waveCaption');
+        if (cap) cap.textContent = 'Готова к запуску';
+        drawWaveFrame(0, 0);
       }
+
       function toggleWaveTimer() {
         ensureAudioCtx();
         if (timers.wave) {
@@ -2282,29 +2836,115 @@
           resetWaveTimerUI(); return;
         }
         lastUsedTool = 'panic_wave';
-        let left = 90;
+        const totalSec = 90;
+        const startTs = performance.now();
+        let lastSecShown = totalSec;
+
         document.getElementById('waveTimerBtn').textContent = 'Остановить';
+        document.getElementById('waveCaption').textContent = 'Пик волны - просто дышите';
         haptic('light');
         playChime('tick');
+        startWaveSurfAudio();
+
+        const animateWave = (now) => {
+          const elapsed = (now - startTs) / 1000;
+          const progress = Math.min(1, elapsed / totalSec);
+          drawWaveFrame(progress, elapsed);
+          updateWaveSurfAudio(progress, elapsed);
+
+          const cap = document.getElementById('waveCaption');
+          if (cap) {
+            if (progress < 0.35) cap.textContent = 'Пик волны - стопы плотно на полу';
+            else if (progress < 0.75) cap.textContent = 'Волна замедляется и спадает';
+            else if (progress < 1) cap.textContent = 'Почти спокойная вода';
+            else cap.textContent = 'Спокойная гладь - волна прошла';
+          }
+
+          if (progress < 1 && timers.wave) {
+            waveAnimFrame = requestAnimationFrame(animateWave);
+          } else if (progress >= 1) {
+            stopWaveSurfAudio();
+            drawWaveFrame(1, elapsed);
+          }
+        };
+
         timers.wave = setInterval(() => {
-          left--;
-          document.getElementById('waveTimerLabel').textContent = fmtMMSS(left);
+          const elapsed = (performance.now() - startTs) / 1000;
+          const left = Math.max(0, Math.ceil(totalSec - elapsed));
+          if (left !== lastSecShown) {
+            lastSecShown = left;
+            document.getElementById('waveTimerLabel').textContent = fmtMMSS(left);
+          }
           if (left <= 0) {
             clearInterval(timers.wave); timers.wave = null;
+            stopWaveAnimation();
+            drawWaveFrame(1, 90);
+            document.getElementById('waveCaption').textContent = 'Спокойная гладь - волна прошла';
             document.getElementById('waveTimerBtn').textContent = 'Повторить 90 сек';
             haptic('medium');
             playChime('done');
-            showToast('90 секунд прошли - волна напряжения идёт на спад.');
+            showToast('90 секунд прошли - волна напряжения утихла.');
           }
-        }, 1000);
+        }, 200);
+        waveAnimFrame = requestAnimationFrame(animateWave);
       }
 
-      // Anger timers & burn
+      // === 4. COOLING 60/90s PAUSE TIMER ===
       let pauseDuration = 60;
+      function lerpColor(c1, c2, t) {
+        const k = Math.max(0, Math.min(1, t));
+        const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+        const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+        const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      function applyCoolingVisual(progress, running) {
+        const box = document.getElementById('pauseCoolBox');
+        const disp = document.getElementById('pauseTimerDisplay');
+        const fill = document.getElementById('pauseCoolFill');
+        const lbl = document.getElementById('pauseCoolLabel');
+        if (!box || !disp || !fill || !lbl) return;
+
+        const isDark = document.body.classList.contains('dark-theme');
+        const hot = isDark ? [232, 126, 109] : [196, 67, 50];
+        const mid = isDark ? [234, 178, 86] : [208, 126, 36];
+        const cool = isDark ? [100, 209, 159] : [42, 127, 91];
+
+        const color = progress < 0.5
+          ? lerpColor(hot, mid, progress * 2)
+          : lerpColor(mid, cool, (progress - 0.5) * 2);
+
+        disp.style.color = color;
+        fill.style.backgroundColor = color;
+        fill.style.width = `${Math.round(progress * 100)}%`;
+
+        const bgAlpha = isDark ? 0.14 : 0.11;
+        const borderAlpha = isDark ? 0.34 : 0.30;
+        const rgbNums = color.match(/\d+/g) || [180, 75, 58];
+        box.style.background = `rgba(${rgbNums[0]}, ${rgbNums[1]}, ${rgbNums[2]}, ${bgAlpha})`;
+        box.style.borderColor = `rgba(${rgbNums[0]}, ${rgbNums[1]}, ${rgbNums[2]}, ${borderAlpha})`;
+        box.classList.toggle('cooling-pulse', running && progress < 0.45);
+
+        if (!running && progress === 0) {
+          lbl.textContent = 'Таймер остынет вместе с накалом';
+        } else if (progress < 0.35) {
+          lbl.textContent = 'Горячий пик - не отвечайте сгоряча';
+        } else if (progress < 0.75) {
+          lbl.textContent = 'Накал постепенно остывает...';
+        } else if (progress < 1) {
+          lbl.textContent = 'Дыхание ровнее - голова проясняется';
+        } else {
+          lbl.textContent = 'Холодная голова - теперь выбор за вами';
+        }
+      }
+
       function resetPauseTimerUI() {
         document.getElementById('pauseTimerDisplay').textContent = fmtMMSS(pauseDuration);
         document.getElementById('pauseTimerBtn').textContent = 'Запустить паузу';
+        applyCoolingVisual(0, false);
       }
+
       function togglePauseTimer() {
         ensureAudioCtx();
         if (timers.pause) {
@@ -2312,14 +2952,18 @@
           resetPauseTimerUI(); return;
         }
         lastUsedTool = 'anger_pause';
-        let left = pauseDuration;
+        const total = pauseDuration;
+        let left = total;
         document.getElementById('pauseTimerDisplay').textContent = fmtMMSS(left);
         document.getElementById('pauseTimerBtn').textContent = 'Остановить паузу';
+        applyCoolingVisual(0.02, true);
         haptic('medium');
         playChime('tick');
         timers.pause = setInterval(() => {
           left--;
+          const progress = Math.min(1, (total - left) / total);
           document.getElementById('pauseTimerDisplay').textContent = fmtMMSS(left);
+          applyCoolingVisual(progress, left > 0);
           if (left <= 0) {
             clearInterval(timers.pause); timers.pause = null;
             document.getElementById('pauseTimerBtn').textContent = 'Повторить паузу';
@@ -2330,70 +2974,274 @@
         }, 1000);
       }
 
-      function resetMuscleUI() {
-        const st = document.getElementById('muscleStage');
-        st.className = 'muscle-stage';
-        document.getElementById('muscleInstruction').textContent = '3 цикла: 5 сек сильного сжатия - 10 сек резкого сброса';
-        document.getElementById('muscleCountdown').textContent = '-';
-        document.getElementById('muscleCycleLabel').textContent = 'Цикл 0 / 3';
-        document.getElementById('muscleToggleBtn').textContent = 'Начать мышечный сброс';
-      }
-      function toggleMuscle() {
-        ensureAudioCtx();
-        if (timers.muscle) {
-          clearInterval(timers.muscle); timers.muscle = null;
-          resetMuscleUI(); return;
-        }
-        lastUsedTool = 'anger_muscle';
-        let cycle = 1;
-        let phase = 'tense';
-        let left = 5;
-        document.getElementById('muscleToggleBtn').textContent = 'Остановить';
+      // === 5. TACTILE HOLD-TO-TENSE MUSCLE RELEASE + RELEASE WAVE PARTICLES ===
+      const MUSCLE_RING_CIRC = 351.86;
 
-        const render = () => {
-          const st = document.getElementById('muscleStage');
-          st.className = 'muscle-stage ' + phase;
-          document.getElementById('muscleCycleLabel').textContent = `Цикл ${cycle} / 3`;
-          document.getElementById('muscleInstruction').textContent = phase === 'tense'
-            ? 'Сильно сожмите кулаки и поднимите плечи вверх!'
-            : 'Резко бросьте плечи, разожмите руки и выдохните со звуком.';
-          document.getElementById('muscleCountdown').textContent = `${left} сек`;
+      function setMuscleRing(progress, colorVar) {
+        const ring = document.getElementById('muscleRingProgress');
+        if (!ring) return;
+        const p = Math.max(0, Math.min(1, progress));
+        ring.style.strokeDashoffset = String((MUSCLE_RING_CIRC * (1 - p)).toFixed(2));
+        if (colorVar) ring.style.stroke = colorVar;
+      }
+
+      function spawnMuscleReleaseWave() {
+        const canvas = document.getElementById('muscleFxCanvas');
+        if (!canvas) return;
+        if (muscleFxRaf) { cancelAnimationFrame(muscleFxRaf); muscleFxRaf = null; }
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(200, Math.round(rect.width || 300));
+        const H = Math.max(150, Math.round(rect.height || 200));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cx = W / 2;
+        const cy = H * 0.52;
+        const dots = [];
+        for (let i = 0; i < 28; i++) {
+          const ang = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.25;
+          const spd = 1.6 + Math.random() * 2.8;
+          dots.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.2 + Math.random() * 2.8
+          });
+        }
+
+        const startTs = performance.now();
+        const dur = 1050;
+        const step = (now) => {
+          const p = Math.min(1, (now - startTs) / dur);
+          ctx.clearRect(0, 0, W, H);
+
+          // Expanding soft green shockwave ring
+          const ringR = 48 + p * Math.max(W, H) * 0.45;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(42, 127, 91, ${(1 - p) * 0.55})`;
+          ctx.lineWidth = 4 * (1 - p) + 1;
+          ctx.stroke();
+
+          // Soft dissipating particles
+          dots.forEach((d) => {
+            d.x += d.vx * (1 - p * 0.5);
+            d.y += d.vy * (1 - p * 0.5);
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r * (1 - p * 0.5), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(100, 209, 159, ${(1 - p) * 0.85})`;
+            ctx.fill();
+          });
+
+          if (p < 1) {
+            muscleFxRaf = requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, W, H);
+            muscleFxRaf = null;
+          }
         };
-        render();
+        muscleFxRaf = requestAnimationFrame(step);
+      }
+
+      function stopMuscleHoldAndFx() {
+        if (muscleHoldRaf) { cancelAnimationFrame(muscleHoldRaf); muscleHoldRaf = null; }
+        if (muscleFxRaf) { cancelAnimationFrame(muscleFxRaf); muscleFxRaf = null; }
+        muscleHoldState = { holding: false, active: false, cycle: 0, phase: 'idle', startTs: 0, lastSec: 0 };
+        const canvas = document.getElementById('muscleFxCanvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function resetMuscleUI() {
+        stopMuscleHoldAndFx();
+        if (timers.muscle) { clearInterval(timers.muscle); timers.muscle = null; }
+        const st = document.getElementById('muscleStage');
+        const btn = document.getElementById('muscleHoldBtn');
+        if (st) st.className = 'hold-stage';
+        if (btn) btn.className = 'hold-pad-btn';
+        document.getElementById('muscleInstruction').textContent = 'Зажмите круг пальцем на 5 секунд, одновременно сжимая кулаки и плечи';
+        document.getElementById('muscleHoldMain').innerHTML = 'ЗАЖМИ<br/>И ДЕРЖИ';
+        document.getElementById('muscleCountdown').textContent = '5 сек';
+        document.getElementById('muscleCycleLabel').textContent = 'Цикл 0 / 3';
+        document.getElementById('muscleSubHint').textContent = '3 цикла: 5 сек сжатия - 10 сек резкого сброса';
+        document.getElementById('muscleToggleBtn').textContent = 'Или запустить авто-таймер без удержания';
+        setMuscleRing(0, 'var(--anger)');
+      }
+
+      function startMuscleRelaxCountdown(cycleNum, autoNext) {
+        if (timers.muscle) { clearInterval(timers.muscle); timers.muscle = null; }
+        muscleHoldState.holding = false;
+        muscleHoldState.phase = 'relax';
+        muscleHoldState.cycle = cycleNum;
+
+        const st = document.getElementById('muscleStage');
+        const btn = document.getElementById('muscleHoldBtn');
+        st.className = 'hold-stage relax';
+        btn.className = 'hold-pad-btn relaxing';
+        document.getElementById('muscleCycleLabel').textContent = `Цикл ${cycleNum} / 3`;
+        document.getElementById('muscleInstruction').textContent = 'Отпустите палец, бросьте плечи вниз и выдохните со звуком!';
+        document.getElementById('muscleHoldMain').innerHTML = 'ОТПУСТИ<br/>И ВЫДОХНИ';
+        document.getElementById('muscleSubHint').textContent = 'Почувствуйте тепло и тяжесть в руках';
+        spawnMuscleReleaseWave();
+        haptic('heavy');
+        playChime('relax');
+
+        let left = 10;
+        document.getElementById('muscleCountdown').textContent = `${left} сек`;
+        setMuscleRing(1, 'var(--success)');
+
+        timers.muscle = setInterval(() => {
+          left--;
+          document.getElementById('muscleCountdown').textContent = `${left} сек`;
+          setMuscleRing(left / 10, 'var(--success)');
+          if (left <= 0) {
+            clearInterval(timers.muscle); timers.muscle = null;
+            if (cycleNum >= 3) {
+              muscleHoldState.phase = 'done';
+              st.className = 'hold-stage relax';
+              btn.className = 'hold-pad-btn relaxing';
+              document.getElementById('muscleInstruction').textContent = 'Готово! Напряжение сброшено через тело.';
+              document.getElementById('muscleHoldMain').innerHTML = 'ГОТОВО';
+              document.getElementById('muscleCountdown').textContent = '✓';
+              document.getElementById('muscleSubHint').textContent = 'Можно зажать снова для нового раунда';
+              document.getElementById('muscleToggleBtn').textContent = 'Повторить авто-таймер';
+              setMuscleRing(1, 'var(--success)');
+              haptic('medium');
+              playChime('done');
+              return;
+            }
+            if (autoNext) {
+              startMuscleAutoTense(cycleNum + 1);
+            } else {
+              muscleHoldState.phase = 'ready';
+              muscleHoldState.cycle = cycleNum;
+              st.className = 'hold-stage';
+              btn.className = 'hold-pad-btn';
+              document.getElementById('muscleInstruction').textContent = `Отлично! Зажмите круг снова для цикла ${cycleNum + 1} из 3`;
+              document.getElementById('muscleHoldMain').innerHTML = 'ЗАЖМИ<br/>СНОВА';
+              document.getElementById('muscleCountdown').textContent = '5 сек';
+              document.getElementById('muscleSubHint').textContent = 'Удерживайте 5 секунд вместе со сжатием кулаков';
+              setMuscleRing(0, 'var(--anger)');
+              haptic('light');
+              playChime('tick');
+            }
+          }
+        }, 1000);
+      }
+
+      function startMuscleAutoTense(cycleNum) {
+        if (timers.muscle) { clearInterval(timers.muscle); timers.muscle = null; }
+        muscleHoldState.phase = 'auto_tense';
+        muscleHoldState.cycle = cycleNum;
+        const st = document.getElementById('muscleStage');
+        const btn = document.getElementById('muscleHoldBtn');
+        st.className = 'hold-stage tense';
+        btn.className = 'hold-pad-btn holding';
+        document.getElementById('muscleCycleLabel').textContent = `Цикл ${cycleNum} / 3`;
+        document.getElementById('muscleInstruction').textContent = 'Сильно сожмите кулаки и поднимите плечи вверх!';
+        document.getElementById('muscleHoldMain').innerHTML = 'СЖИМАЙ<br/>СИЛЬНО';
+        document.getElementById('muscleSubHint').textContent = 'Авто-режим: держите напряжение 5 секунд';
+        let left = 5;
+        document.getElementById('muscleCountdown').textContent = `${left} сек`;
+        setMuscleRing(0.05, 'var(--anger)');
         haptic('heavy');
         playChime('tense');
 
         timers.muscle = setInterval(() => {
           left--;
+          document.getElementById('muscleCountdown').textContent = `${left} сек`;
+          setMuscleRing((5 - left) / 5, 'var(--anger)');
+          if (left > 0) haptic('light');
           if (left <= 0) {
-            if (phase === 'tense') {
-              phase = 'relax';
-              left = 10;
-              haptic('light');
-              playChime('relax');
-            } else {
-              cycle++;
-              if (cycle > 3) {
-                clearInterval(timers.muscle); timers.muscle = null;
-                document.getElementById('muscleStage').className = 'muscle-stage relax';
-                document.getElementById('muscleInstruction').textContent = 'Готово! Почувствуйте тепло и тяжесть в кистях и плечах.';
-                document.getElementById('muscleCountdown').textContent = '✓';
-                document.getElementById('muscleToggleBtn').textContent = 'Повторить сброс';
-                haptic('medium');
-                playChime('done');
-                return;
-              }
-              phase = 'tense';
-              left = 5;
-              haptic('heavy');
-              playChime('tense');
-            }
+            clearInterval(timers.muscle); timers.muscle = null;
+            startMuscleRelaxCountdown(cycleNum, true);
           }
-          render();
         }, 1000);
       }
 
-      // Freeze timers
+      function onMuscleHoldStart(e) {
+        if (e && e.cancelable) e.preventDefault();
+        ensureAudioCtx();
+        if (muscleHoldState.phase === 'relax' || muscleHoldState.phase === 'auto_tense') return;
+
+        lastUsedTool = 'anger_muscle';
+        if (muscleHoldState.phase === 'done' || muscleHoldState.cycle >= 3) {
+          muscleHoldState.cycle = 0;
+        }
+        const nextCycle = muscleHoldState.cycle + 1;
+        muscleHoldState.holding = true;
+        muscleHoldState.phase = 'tense';
+        muscleHoldState.startTs = performance.now();
+        muscleHoldState.lastSec = 5;
+
+        const st = document.getElementById('muscleStage');
+        const btn = document.getElementById('muscleHoldBtn');
+        st.className = 'hold-stage tense';
+        btn.className = 'hold-pad-btn holding';
+        document.getElementById('muscleCycleLabel').textContent = `Цикл ${nextCycle} / 3`;
+        document.getElementById('muscleInstruction').textContent = 'Держите! Сожмите кулаки и плечи изо всех сил!';
+        document.getElementById('muscleHoldMain').innerHTML = 'ДЕРЖИ<br/>СИЛЬНО';
+        document.getElementById('muscleCountdown').textContent = '5 сек';
+        document.getElementById('muscleSubHint').textContent = 'Не отпускайте до сигнала';
+        haptic('medium');
+        playChime('tense');
+
+        const holdTick = (now) => {
+          if (!muscleHoldState.holding) return;
+          const elapsed = (now - muscleHoldState.startTs) / 1000;
+          const p = Math.min(1, elapsed / 5);
+          setMuscleRing(p, 'var(--anger)');
+          const rem = Math.max(1, Math.ceil(5 - elapsed));
+          if (rem !== muscleHoldState.lastSec) {
+            muscleHoldState.lastSec = rem;
+            document.getElementById('muscleCountdown').textContent = `${rem} сек`;
+            haptic('light');
+          }
+          if (elapsed >= 5) {
+            muscleHoldState.holding = false;
+            muscleHoldRaf = null;
+            startMuscleRelaxCountdown(nextCycle, false);
+            return;
+          }
+          muscleHoldRaf = requestAnimationFrame(holdTick);
+        };
+        if (muscleHoldRaf) cancelAnimationFrame(muscleHoldRaf);
+        muscleHoldRaf = requestAnimationFrame(holdTick);
+      }
+
+      function onMuscleHoldCancel() {
+        if (!muscleHoldState.holding) return;
+        muscleHoldState.holding = false;
+        if (muscleHoldRaf) { cancelAnimationFrame(muscleHoldRaf); muscleHoldRaf = null; }
+        muscleHoldState.phase = 'ready';
+        const st = document.getElementById('muscleStage');
+        const btn = document.getElementById('muscleHoldBtn');
+        st.className = 'hold-stage';
+        btn.className = 'hold-pad-btn';
+        setMuscleRing(0, 'var(--anger)');
+        document.getElementById('muscleInstruction').textContent = 'Удерживайте палец полные 5 секунд - так тело успеет набрать заряд для сброса';
+        document.getElementById('muscleHoldMain').innerHTML = 'ЗАЖМИ<br/>И ДЕРЖИ';
+        document.getElementById('muscleCountdown').textContent = '5 сек';
+      }
+
+      function toggleMuscle() {
+        ensureAudioCtx();
+        if (timers.muscle || muscleHoldState.phase === 'auto_tense' || muscleHoldState.phase === 'relax') {
+          resetMuscleUI();
+          return;
+        }
+        lastUsedTool = 'anger_muscle';
+        document.getElementById('muscleToggleBtn').textContent = 'Остановить';
+        startMuscleAutoTense(1);
+      }
+
+      // === 6. FREEZE TIMERS + WARM DAWN 2-MINUTE MICRO-STEP ===
       function renderFreezeAnchor(pickNew) {
         if (pickNew) {
           state.freezeAnchorIdx = (state.freezeAnchorIdx + 1) % FREEZE_ANCHORS.length;
@@ -2430,10 +3278,38 @@
         }, 1000);
       }
 
+      const DAWN_ARCH_LEN = 263.89;
+      function updateDawnVisual(progress, running) {
+        const box = document.getElementById('dawnBox');
+        const glow = document.getElementById('dawnGlowLayer');
+        const arch = document.getElementById('dawnArchProgress');
+        const sun = document.getElementById('dawnSunGroup');
+        const st = document.getElementById('dawnStatusText');
+        const pct = document.getElementById('dawnPercentText');
+        if (!box) return;
+
+        const p = Math.max(0, Math.min(1, progress));
+        if (glow) glow.style.opacity = String(p.toFixed(3));
+        if (arch) arch.style.strokeDashoffset = String((DAWN_ARCH_LEN * (1 - p)).toFixed(2));
+        if (sun) sun.style.transform = `translateY(${(28 - p * 34).toFixed(1)}px)`;
+        if (pct) pct.textContent = `${Math.round(p * 100)}%`;
+        box.classList.toggle('complete', p >= 1);
+
+        if (st) {
+          if (!running && p === 0) st.textContent = 'Готовы к маленькому шагу';
+          else if (p < 0.4) st.textContent = 'Начало - просто будьте в процессе';
+          else if (p < 0.85) st.textContent = 'Вы уже в движении - становится теплее';
+          else if (p < 1) st.textContent = 'Почти финиш - вы отлично справляетесь';
+          else st.textContent = '2 минуты пройдены - вы сдвинулись с места!';
+        }
+      }
+
       function resetMicroTimerUI() {
         document.getElementById('microTimerLabel').textContent = '02:00';
         document.getElementById('microTimerBtn').textContent = 'Запустить таймер на 2 минуты';
+        updateDawnVisual(0, false);
       }
+
       function toggleMicroTimer() {
         ensureAudioCtx();
         if (timers.micro) {
@@ -2441,19 +3317,24 @@
           resetMicroTimerUI(); return;
         }
         lastUsedTool = 'freeze_micro';
-        let left = 120;
+        const total = 120;
+        let left = total;
         document.getElementById('microTimerBtn').textContent = 'Остановить';
+        updateDawnVisual(0.02, true);
         haptic('medium');
         playChime('tick');
         timers.micro = setInterval(() => {
           left--;
+          const p = Math.min(1, (total - left) / total);
           document.getElementById('microTimerLabel').textContent = fmtMMSS(left);
+          updateDawnVisual(p, left > 0);
           if (left <= 0) {
             clearInterval(timers.micro); timers.micro = null;
             document.getElementById('microTimerBtn').textContent = 'Сделать ещё 2 минуты';
             haptic('heavy');
+            setTimeout(() => haptic('medium'), 180);
             playChime('done');
-            showToast('2 минуты прошли! Вы можете официально остановиться или продолжить по желанию.');
+            showToast('2 минуты прошли! Вы уже в движении и можете остановиться.');
           }
         }, 1000);
       }
@@ -2645,6 +3526,7 @@
             playChime('tick');
             showToast('Звук таймеров включён');
           } else {
+            stopWaveSurfAudio();
             showToast('Звук таймеров выключен');
           }
         });
@@ -2699,10 +3581,12 @@
             el.classList.toggle('done');
             lastUsedTool = 'panic_ground';
             haptic('light');
+            updateCairnUI(true);
           });
         });
         document.getElementById('resetGround321Btn').addEventListener('click', () => {
           document.querySelectorAll('#ground321List .check-step').forEach((el) => el.classList.remove('done'));
+          updateCairnUI(false);
         });
 
         // Anger actions
@@ -2722,6 +3606,14 @@
         });
         document.getElementById('pauseTimerBtn').addEventListener('click', togglePauseTimer);
         document.getElementById('muscleToggleBtn').addEventListener('click', toggleMuscle);
+        const holdBtn = document.getElementById('muscleHoldBtn');
+        if (holdBtn) {
+          holdBtn.addEventListener('pointerdown', onMuscleHoldStart);
+          holdBtn.addEventListener('pointerup', onMuscleHoldCancel);
+          holdBtn.addEventListener('pointerleave', onMuscleHoldCancel);
+          holdBtn.addEventListener('pointercancel', onMuscleHoldCancel);
+          holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
 
         document.getElementById('burnBtn').addEventListener('click', runBurnAnimation);
         document.getElementById('angerSaveInsightBtn').addEventListener('click', () => {
